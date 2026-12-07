@@ -38,20 +38,19 @@ CREATE TABLE sujets (
     id          SERIAL PRIMARY KEY,
     libele      VARCHAR(200) NOT NULL,
     description TEXT,
-    nom       VARCHAR(100) NOT NULL,
-    prenom    VARCHAR(100),
-    fonction  VARCHAR(150),
-    telephone VARCHAR(30),
-    email     VARCHAR(150),
-    whatsapp  VARCHAR(30),
-    adresse   TEXT
+    fonction    VARCHAR(150)
 );
 
 CREATE TABLE sujets_membres (
     id        SERIAL PRIMARY KEY,
     id_membre INT NOT NULL REFERENCES membres(id) ON DELETE CASCADE,
     id_sujet  INT NOT NULL REFERENCES sujets(id) ON DELETE CASCADE,
-    UNIQUE (id_membre, id_sujet)
+    nom       VARCHAR(100) NOT NULL,
+    prenom    VARCHAR(100),
+    telephone VARCHAR(30),
+    email     VARCHAR(150),
+    whatsapp  VARCHAR(30),
+    adresse   TEXT
 );
 
 CREATE TABLE statut (
@@ -172,13 +171,13 @@ SELECT
     s_receveur.id AS id_sujet_receveur,
     s_receveur.libele AS libele_sujet_receveur,
     s_receveur.description AS description_sujet_receveur,
-    s_receveur.nom AS nom_receveur,
-    s_receveur.prenom AS prenom_receveur,
+    sm_receveur.nom AS nom_receveur,
+    sm_receveur.prenom AS prenom_receveur,
     s_receveur.fonction AS fonction_receveur,
-    s_receveur.telephone AS telephone_receveur,
-    s_receveur.email AS email_receveur,
-    s_receveur.whatsapp AS whatsapp_receveur,
-    s_receveur.adresse AS adresse_receveur,
+    sm_receveur.telephone AS telephone_receveur,
+    sm_receveur.email AS email_receveur,
+    sm_receveur.whatsapp AS whatsapp_receveur,
+    sm_receveur.adresse AS adresse_receveur,
 
     m_receveur.id AS id_membre_receveur,
     m_receveur.intitule AS membre_receveur,

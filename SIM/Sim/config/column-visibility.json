@@ -48,12 +48,12 @@
     "detail": ["id", "idrendezvousRendezVous", "idstatutStatut", "date", "remarque"]
   },
 "sujets": {
-    "list": ["id", "libele", "description", "nom", "prenom", "fonction", "telephone", "email", "whatsapp", "adresse"],
-    "detail": ["id", "libele", "description", "nom", "prenom", "fonction", "telephone", "email", "whatsapp", "adresse"]
+    "list": ["id", "libele", "description", "fonction"],
+    "detail": ["id", "libele", "description", "fonction"]
   },
 "sujets_membres": {
-    "list": ["id", "idmembreMembres", "idsujetSujets"],
-    "detail": ["id", "idmembreMembres", "idsujetSujets"]
+    "list": ["id", "idmembreMembres", "idsujetSujets", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"],
+    "detail": ["id", "idmembreMembres", "idsujetSujets", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"]
   },
 "type_offres": {
     "list": ["id", "libele"],

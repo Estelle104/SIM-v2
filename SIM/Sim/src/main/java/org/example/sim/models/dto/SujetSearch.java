@@ -11,12 +11,6 @@ public class SujetSearch {
 
 	private String libele;
 	private String description;
-	private String nom;
-	private String prenom;
 	private String fonction;
-	private String telephone;
-	private String email;
-	private String whatsapp;
-	private String adresse;
 	
 }

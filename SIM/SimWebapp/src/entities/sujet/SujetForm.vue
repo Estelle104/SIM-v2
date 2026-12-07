@@ -24,26 +24,6 @@
             :value="formModel.description"
           />
           
-          <!-- Nom -->
-          <GenesisInput
-            label="Nom"
-            :violation="sujetViolations ? sujetViolations['nom'] : undefined"
-            placeholder="Enter Nom"
-            type="text"
-            v-model="formModel.nom"
-            :value="formModel.nom"
-          />
-          
-          <!-- Prenom -->
-          <GenesisInput
-            label="Prenom"
-            :violation="sujetViolations ? sujetViolations['prenom'] : undefined"
-            placeholder="Enter Prenom"
-            type="text"
-            v-model="formModel.prenom"
-            :value="formModel.prenom"
-          />
-          
           <!-- Fonction -->
           <GenesisInput
             label="Fonction"
@@ -52,46 +32,6 @@
             type="text"
             v-model="formModel.fonction"
             :value="formModel.fonction"
-          />
-          
-          <!-- Telephone -->
-          <GenesisInput
-            label="Telephone"
-            :violation="sujetViolations ? sujetViolations['telephone'] : undefined"
-            placeholder="Enter Telephone"
-            type="text"
-            v-model="formModel.telephone"
-            :value="formModel.telephone"
-          />
-          
-          <!-- Email -->
-          <GenesisInput
-            label="Email"
-            :violation="sujetViolations ? sujetViolations['email'] : undefined"
-            placeholder="Enter Email"
-            type="text"
-            v-model="formModel.email"
-            :value="formModel.email"
-          />
-          
-          <!-- Whatsapp -->
-          <GenesisInput
-            label="Whatsapp"
-            :violation="sujetViolations ? sujetViolations['whatsapp'] : undefined"
-            placeholder="Enter Whatsapp"
-            type="text"
-            v-model="formModel.whatsapp"
-            :value="formModel.whatsapp"
-          />
-          
-          <!-- Adresse -->
-          <GenesisInput
-            label="Adresse"
-            :violation="sujetViolations ? sujetViolations['adresse'] : undefined"
-            placeholder="Enter Adresse"
-            type="text"
-            v-model="formModel.adresse"
-            :value="formModel.adresse"
           />
           
         </div>

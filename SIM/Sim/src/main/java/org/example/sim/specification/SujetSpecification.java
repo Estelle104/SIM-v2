@@ -35,41 +35,7 @@ public class SujetSpecification {
             
             WebUtils.addLikeIfPresent(criteriaBuilder, root.get("description"), object.getDescription(), predicates);
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=nom | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("nom"), object.getNom(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=prenom | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("prenom"), object.getPrenom(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=fonction | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
             WebUtils.addLikeIfPresent(criteriaBuilder, root.get("fonction"), object.getFonction(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=telephone | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("telephone"), object.getTelephone(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=email | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("email"), object.getEmail(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=whatsapp | columnType=[varchar] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("whatsapp"), object.getWhatsapp(), predicates);
-            
-            System.out.println("🔍 TEMPLATE DEBUG: name=adresse | columnType=[text] | isText=true | isNumeric=false");
-
-            
-            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("adresse"), object.getAdresse(), predicates);
-            
             
             return criteriaBuilder.and(predicates.toArray(new Predicate[predicates.size()]));
         };

@@ -26,4 +26,8 @@ public class UserEntity {
     @ManyToOne
     @JoinColumn(name = "role_id")
     private RoleEntity roleidRoleEntity;
+
+    @ManyToOne
+    @JoinColumn(name = "id_membre")
+    private Membre membre;
 }

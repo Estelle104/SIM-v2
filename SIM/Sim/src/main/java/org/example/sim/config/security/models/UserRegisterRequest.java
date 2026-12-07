@@ -13,6 +13,7 @@ public class UserRegisterRequest {
     private String email;
     private String password;
     private RoleEntity roleidRoleEntity;
+    private Integer idMembre;
     public UserEntity get() {
         UserEntity user = new UserEntity();
         user.setId(this.id);

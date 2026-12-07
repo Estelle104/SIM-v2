@@ -27,6 +27,42 @@
               
             </div>
           </div>
+          <div>
+            <label for="sujetsMembreNom" class="block text-sm font-medium mb-1">Nom</label>
+            <div id="sujetsMembreNom" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.nom ?? '' }}</span>
+            </div>
+          </div>
+          <div>
+            <label for="sujetsMembrePrenom" class="block text-sm font-medium mb-1">Prenom</label>
+            <div id="sujetsMembrePrenom" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.prenom ?? '' }}</span>
+            </div>
+          </div>
+          <div>
+            <label for="sujetsMembreTelephone" class="block text-sm font-medium mb-1">Telephone</label>
+            <div id="sujetsMembreTelephone" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.telephone ?? '' }}</span>
+            </div>
+          </div>
+          <div>
+            <label for="sujetsMembreEmail" class="block text-sm font-medium mb-1">Email</label>
+            <div id="sujetsMembreEmail" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.email ?? '' }}</span>
+            </div>
+          </div>
+          <div>
+            <label for="sujetsMembreWhatsapp" class="block text-sm font-medium mb-1">Whatsapp</label>
+            <div id="sujetsMembreWhatsapp" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.whatsapp ?? '' }}</span>
+            </div>
+          </div>
+          <div>
+            <label for="sujetsMembreAdresse" class="block text-sm font-medium mb-1">Adresse</label>
+            <div id="sujetsMembreAdresse" class="input min-h-16 w-full bg-base-100 cursor-default">
+              <span>{{ sujetsMembre.adresse ?? '' }}</span>
+            </div>
+          </div>
         </div>
         <div class="flex justify-end gap-3 mt-6">
           <GenesisButton @click="goToUpdateFormView(sujetsMembre)" class="btn btn-outline btn-neutral">

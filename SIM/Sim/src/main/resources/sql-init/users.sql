@@ -19,7 +19,8 @@ CREATE TABLE IF NOT EXISTS users
   name VARCHAR(100) UNIQUE NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL CHECK (email ~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
   password VARCHAR(100) NOT NULL,
-  role_id INTEGER NOT NULL REFERENCES roles(id)
+  role_id INTEGER NOT NULL REFERENCES roles(id),
+  id_membre INTEGER NULL REFERENCES membres(id) ON DELETE SET NULL
 );
 
 INSERT INTO roles (name) VALUES ('ROLE_ADMIN')

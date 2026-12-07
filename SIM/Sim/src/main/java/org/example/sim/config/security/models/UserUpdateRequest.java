@@ -8,4 +8,5 @@ import lombok.Setter;
 public class UserUpdateRequest {
     private String name;
     private String email;
+    private Integer idMembre;
 }

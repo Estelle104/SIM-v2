@@ -72,7 +72,7 @@ public class DefaultRendezVouService implements RendezVouService {
 				Membre membre = rendezVou.getIdreceveurSujetsMembres().getIdmembreMembres();
 				Sujet sujet = rendezVou.getIdreceveurSujetsMembres().getIdsujetSujets();
 
-				SujetsMembre sujetMembre = sujetMembreRepository.findByIdmembreMembresAndIdsujetSujets(membre, sujet);
+				SujetsMembre sujetMembre = sujetMembreRepository.findFirstByIdmembreMembresAndIdsujetSujets(membre, sujet);
 
 				if (sujetMembre == null) {
 					throw new ResourceNotFoundException("Aucun SujetsMembre trouvé pour ce membre et ce sujet");

@@ -10,12 +10,24 @@ export interface ISujetsMembre {
   id?: number
   idmembreMembres?: Membre
   idsujetSujets?: Sujet
+  nom?: string
+  prenom?: string
+  telephone?: string
+  email?: string
+  whatsapp?: string
+  adresse?: string
 }
 
 export class SujetsMembre extends BaseModel implements ISujetsMembre {
   id?: number
   idmembreMembres?: Membre
   idsujetSujets?: Sujet
+  nom?: string
+  prenom?: string
+  telephone?: string
+  email?: string
+  whatsapp?: string
+  adresse?: string
 
   constructor(data?: Partial<ISujetsMembre>) {
     super()
@@ -26,6 +38,12 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
     this.idsujetSujets = data?.idsujetSujets
       ? new Sujet(data?.idsujetSujets)
       : undefined
+    this.nom = data?.nom
+    this.prenom = data?.prenom
+    this.telephone = data?.telephone
+    this.email = data?.email
+    this.whatsapp = data?.whatsapp
+    this.adresse = data?.adresse
   }
 
   static override getKey(): string {
@@ -82,7 +100,12 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
       showInTable: true,
       showInFilter: true,
     },
-    
+    { key: 'nom', label: 'Nom', type: 'text', sortable: true, showInTable: true, showInFilter: true },
+    { key: 'prenom', label: 'Prenom', type: 'text', sortable: true, showInTable: true, showInFilter: true },
+    { key: 'telephone', label: 'Telephone', type: 'text', sortable: true, showInTable: true, showInFilter: true },
+    { key: 'email', label: 'Email', type: 'text', sortable: true, showInTable: true, showInFilter: true },
+    { key: 'whatsapp', label: 'Whatsapp', type: 'text', sortable: true, showInTable: true, showInFilter: true },
+    { key: 'adresse', label: 'Adresse', type: 'text', sortable: true, showInTable: true, showInFilter: true },
   ]
 }
 
@@ -90,25 +113,37 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
 export class SujetsMembreFormDTO {
   id?: number
   idmembreMembres?: string
-  
   idsujetSujets?: string
-  
+  nom?: string
+  prenom?: string
+  telephone?: string
+  email?: string
+  whatsapp?: string
+  adresse?: string
 
   constructor(data?: Partial<SujetsMembreFormDTO>) {
     this.id = data?.id
     this.idmembreMembres = data?.idmembreMembres ?? ""
-    
     this.idsujetSujets = data?.idsujetSujets ?? ""
-    
+    this.nom = data?.nom
+    this.prenom = data?.prenom
+    this.telephone = data?.telephone
+    this.email = data?.email
+    this.whatsapp = data?.whatsapp
+    this.adresse = data?.adresse
   }
 
   static parse(data?: Partial<ISujetsMembre> | ISujetsMembre | null) {
     const instance = new SujetsMembreFormDTO()
     instance.id = data?.id
     instance.idmembreMembres = data?.idmembreMembres?.getKeyValue()?.toString()
-    
     instance.idsujetSujets = data?.idsujetSujets?.getKeyValue()?.toString()
-    
+    instance.nom = data?.nom
+    instance.prenom = data?.prenom
+    instance.telephone = data?.telephone
+    instance.email = data?.email
+    instance.whatsapp = data?.whatsapp
+    instance.adresse = data?.adresse
     return instance
   }
 
@@ -120,7 +155,12 @@ export class SujetsMembreFormDTO {
   async toEntity(): Promise<Partial<SujetsMembre>> {
     const entity: Partial<SujetsMembre> = new SujetsMembre({
       id: this.id,
-      
+      nom: this.nom,
+      prenom: this.prenom,
+      telephone: this.telephone,
+      email: this.email,
+      whatsapp: this.whatsapp,
+      adresse: this.adresse,
     })
 
     if (this.idmembreMembres && this.idmembreMembres.length > 0) {

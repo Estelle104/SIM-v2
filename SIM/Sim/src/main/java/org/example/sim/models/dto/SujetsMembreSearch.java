@@ -16,6 +16,11 @@ public class SujetsMembreSearch {
 	private Membre idmembreMembres;
 	
 	private Sujet idsujetSujets;
-	
+	private String nom;
+	private String prenom;
+	private String telephone;
+	private String email;
+	private String whatsapp;
+	private String adresse;
 	
 }

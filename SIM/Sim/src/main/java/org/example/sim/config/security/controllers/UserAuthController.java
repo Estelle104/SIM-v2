@@ -11,8 +11,10 @@ import org.example.sim.config.security.services.JwtService;
 import org.example.sim.config.security.services.TokenBlacklistService;
 import org.example.sim.config.security.services.UserInfoService;
 import org.example.sim.dto.RestResponse;
+import org.example.sim.models.Membre;
 import org.example.sim.models.RoleEntity;
 import org.example.sim.models.UserEntity;
+import org.example.sim.repositories.MembreRepository;
 import org.example.sim.repositories.RoleEntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -38,6 +40,8 @@ public class UserAuthController {
   private final TokenBlacklistService tokenBlacklistService;
   @Autowired
   private RoleEntityRepository roleEntityRepository;
+  @Autowired
+  private MembreRepository membreRepository;
 
   @Autowired
   public UserAuthController(JwtService jwtService, UserInfoService userInfoService, TokenBlacklistService tokenBlacklistService) {
@@ -178,6 +182,11 @@ public class UserAuthController {
         var role = roleEntityRepository.findAllByName("ROLE_ADMIN")
         .orElseThrow(() -> new IllegalArgumentException("Default role ROLE_ADMIN not found"));
         user.setRoleidRoleEntity(role);
+      }
+      if (userRequest.getIdMembre() != null) {
+        Membre membre = membreRepository.findById(userRequest.getIdMembre())
+        .orElseThrow(() -> new IllegalArgumentException("Membre not found with id: " + userRequest.getIdMembre()));
+        user.setMembre(membre);
       }
       String result = userInfoService.addUser(user);
       return ResponseEntity.ok(RestResponse.buildSuccessResponse(HttpStatus.OK, "User registered successfully", result));

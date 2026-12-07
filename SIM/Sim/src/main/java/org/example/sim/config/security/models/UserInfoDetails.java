@@ -1,5 +1,6 @@
 package org.example.sim.config.security.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.example.sim.models.UserEntity;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -15,12 +16,14 @@ public class UserInfoDetails implements UserDetails {
   private final String username; // Changed from 'name' to 'username' for clarity
   private final String password;
   private final String email;
+  private final Integer idMembre;
   private final List<GrantedAuthority> authorities;
 
   public UserInfoDetails(UserEntity user) {
     this.username = user.getName(); // Assuming 'name' is used as 'username'
     this.password = user.getPassword();
     this.email = user.getEmail();
+    this.idMembre = user.getMembre() != null ? user.getMembre().getId() : null;
     this.authorities = Stream.of(user.getRoleidRoleEntity().getName().split(","))
     .map(SimpleGrantedAuthority::new)
     .collect(Collectors.toList());
@@ -31,6 +34,7 @@ public class UserInfoDetails implements UserDetails {
     return authorities;
   }
 
+  @JsonIgnore
   @Override
   public String getPassword() {
     return password;
@@ -63,5 +67,9 @@ public class UserInfoDetails implements UserDetails {
 
   public String getEmail() {
     return email;
+  }
+
+  public Integer getIdMembre() {
+    return idMembre;
   }
 }

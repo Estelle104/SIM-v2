@@ -47,6 +47,12 @@ public class SujetsMembreSpecification {
                 );
             }
             
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("nom"), object.getNom(), predicates);
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("prenom"), object.getPrenom(), predicates);
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("telephone"), object.getTelephone(), predicates);
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("email"), object.getEmail(), predicates);
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("whatsapp"), object.getWhatsapp(), predicates);
+            WebUtils.addLikeIfPresent(criteriaBuilder, root.get("adresse"), object.getAdresse(), predicates);
             
             return criteriaBuilder.and(predicates.toArray(new Predicate[predicates.size()]));
         };

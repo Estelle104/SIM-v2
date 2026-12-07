@@ -3,7 +3,9 @@ package org.example.sim.config.security.services;
 import org.example.sim.config.security.models.AuthRequest;
 import org.example.sim.config.security.models.UserInfoDetails;
 import org.example.sim.config.security.models.UserUpdateRequest;
+import org.example.sim.models.Membre;
 import org.example.sim.models.UserEntity;
+import org.example.sim.repositories.MembreRepository;
 import org.example.sim.repositories.UserEntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -22,12 +24,14 @@ import static org.example.sim.config.security.filters.SecurityConfig.passwordEnc
 @Service
 public class UserInfoService implements UserDetailsService {
   private final UserEntityRepository repository;
+  private final MembreRepository membreRepository;
   private final JwtService jwtService;
   private final AuthenticationManager authenticationManager;
 
   @Autowired
-  public UserInfoService(UserEntityRepository repository, JwtService jwtService, @Lazy AuthenticationManager authenticationManager) {
+  public UserInfoService(UserEntityRepository repository, MembreRepository membreRepository, JwtService jwtService, @Lazy AuthenticationManager authenticationManager) {
     this.repository = repository;
+    this.membreRepository = membreRepository;
     this.jwtService = jwtService;
     this.authenticationManager = authenticationManager;
   }
@@ -90,6 +94,11 @@ public class UserInfoService implements UserDetailsService {
     }
     if (updateRequest.getEmail() != null) {
         user.setEmail(updateRequest.getEmail());
+    }
+    if (updateRequest.getIdMembre() != null) {
+        Membre membre = membreRepository.findById(updateRequest.getIdMembre())
+            .orElseThrow(() -> new IllegalArgumentException("Membre not found with id: " + updateRequest.getIdMembre()));
+        user.setMembre(membre);
     }
 
     repository.save(user);

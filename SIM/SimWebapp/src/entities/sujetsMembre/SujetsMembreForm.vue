@@ -27,6 +27,55 @@
             :violation="violations ? violations['idsujetSujets'] : undefined"
             @option-selected="(selectedValue) => (formModel.idsujetSujets = String(selectedValue))"
           />
+
+          <GenesisInput
+            label="Nom"
+            :violation="violations ? violations['nom'] : undefined"
+            placeholder="Enter Nom"
+            type="text"
+            v-model="formModel.nom"
+            :value="formModel.nom"
+          />
+          <GenesisInput
+            label="Prenom"
+            :violation="violations ? violations['prenom'] : undefined"
+            placeholder="Enter Prenom"
+            type="text"
+            v-model="formModel.prenom"
+            :value="formModel.prenom"
+          />
+          <GenesisInput
+            label="Telephone"
+            :violation="violations ? violations['telephone'] : undefined"
+            placeholder="Enter Telephone"
+            type="text"
+            v-model="formModel.telephone"
+            :value="formModel.telephone"
+          />
+          <GenesisInput
+            label="Email"
+            :violation="violations ? violations['email'] : undefined"
+            placeholder="Enter Email"
+            type="text"
+            v-model="formModel.email"
+            :value="formModel.email"
+          />
+          <GenesisInput
+            label="Whatsapp"
+            :violation="violations ? violations['whatsapp'] : undefined"
+            placeholder="Enter Whatsapp"
+            type="text"
+            v-model="formModel.whatsapp"
+            :value="formModel.whatsapp"
+          />
+          <GenesisInput
+            label="Adresse"
+            :violation="violations ? violations['adresse'] : undefined"
+            placeholder="Enter Adresse"
+            type="text"
+            v-model="formModel.adresse"
+            :value="formModel.adresse"
+          />
           
         </div>
         

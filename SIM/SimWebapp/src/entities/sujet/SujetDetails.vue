@@ -28,58 +28,10 @@
             </div>
           </div>
           <div>
-            <label for="sujetNom" class="block text-sm font-medium mb-1">Nom</label>
-            <div id="sujetNom" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.nom ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
-            <label for="sujetPrenom" class="block text-sm font-medium mb-1">Prenom</label>
-            <div id="sujetPrenom" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.prenom ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
             <label for="sujetFonction" class="block text-sm font-medium mb-1">Fonction</label>
             <div id="sujetFonction" class="input min-h-16 w-full bg-base-100 cursor-default">
               
               <span>{{ sujet.fonction ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
-            <label for="sujetTelephone" class="block text-sm font-medium mb-1">Telephone</label>
-            <div id="sujetTelephone" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.telephone ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
-            <label for="sujetEmail" class="block text-sm font-medium mb-1">Email</label>
-            <div id="sujetEmail" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.email ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
-            <label for="sujetWhatsapp" class="block text-sm font-medium mb-1">Whatsapp</label>
-            <div id="sujetWhatsapp" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.whatsapp ?? '' }}</span>
-              
-            </div>
-          </div>
-          <div>
-            <label for="sujetAdresse" class="block text-sm font-medium mb-1">Adresse</label>
-            <div id="sujetAdresse" class="input min-h-16 w-full bg-base-100 cursor-default">
-              
-              <span>{{ sujet.adresse ?? '' }}</span>
               
             </div>
           </div>
