@@ -1,0 +1,1988 @@
+{
+  "info": {
+    "_postman_id": "112a2c3d-80e2-4012-a9f3-f39c80aec696",
+    "name": "SIM Backend API",
+    "description": "Collection Postman exhaustive pour tester SIM (Auth JWT + idMembre, Sujets & SujetsMembres, Rendez-vous + vues synchronisees, Offres & Services, Securite et CORS).\n\nVariables :\n- baseUrl : http://161.97.109.65/sim (prod) ou http://localhost:8082/sim (local)\n- token : rempli automatiquement lors de POST /auth/login",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://161.97.109.65/sim",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idMembre",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idSujet",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idSujetMembre",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idRendezVous",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idOffre",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idSecteur",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idChoixHoraire",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth & JWT (idMembre)",
+      "item": [
+        {
+          "name": "POST /auth/login (recuperer JWT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"SIM\",\n  \"password\": \"S26IM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Authentifie l'utilisateur et stocke le JWT dans {{token}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "191bb611-72c3-4f68-96eb-8732a2a9fac0",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data) { pm.collectionVariables.set('token', json.data); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/login (compte membre technomada)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fa95a297-dfbd-444a-8ac0-d12cf1dba4de",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data) { pm.collectionVariables.set('token', json.data); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"technomada\",\n  \"password\": \"S26IM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Connecte le compte membre Techno Mada (idMembre = 1) et stocke le JWT dans {{token}}."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /auth/current (verifie idMembre et absence de password)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/current",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "current"
+              ]
+            },
+            "description": "Retourne username, email, idMembre (nullable) et authorities sans exposer le hash password."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "27518146-9000-4c76-a610-44c6e248fe7f",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Champ idMembre present', () => pm.expect(d).to.have.property('idMembre'));",
+                  "pm.test('Hash password masque', () => pm.expect(d).to.not.have.property('password'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/register (creer user rattache a un membre)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"test_membre1\",\n  \"email\": \"test.membre1@example.com\",\n  \"password\": \"Password123!\",\n  \"idMembre\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cree un compte utilisateur rattache au membre id=1 (ecriture)."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /auth/update (mettre a jour email / idMembre)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "update"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@technomada.mg\",\n  \"idMembre\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "A lancer connecte en tant que technomada (et NON SIM) pour ne pas rattacher l'admin SIM a un membre."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Sujets & SujetsMembres (nouveau modele)",
+      "item": [
+        {
+          "name": "GET /sujets (uniquement libele, description, fonction)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sujets?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujets"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cd837849-40e9-4d47-b089-f554b8f25d95",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const first = pm.response.json().data.content[0];",
+                  "pm.test('Sujet a libele/description/fonction', () => {",
+                  "  pm.expect(first).to.have.property('libele');",
+                  "  pm.expect(first).to.have.property('fonction');",
+                  "});",
+                  "pm.test('Sujet ne porte plus nom/email/telephone', () => {",
+                  "  pm.expect(first).to.not.have.property('nom');",
+                  "  pm.expect(first).to.not.have.property('email');",
+                  "  pm.expect(first).to.not.have.property('telephone');",
+                  "});",
+                  "if (first && first.id) { pm.collectionVariables.set('idSujet', String(first.id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sujets/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sujets/{{idSujet}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujets",
+                "{{idSujet}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e50281eb-7153-4f51-ab92-69b0d4119f27",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /sujets/search (par libele / fonction)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sujets/search?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libele\": \"Formation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cb110a08-749b-47f6-b760-77c8a7dfb91b",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /sujets (creer un sujet - ecriture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sujets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sujet\": {\n    \"libele\": \"Relations Investisseurs\",\n    \"description\": \"Levee de fonds et partenariats financiers\",\n    \"fonction\": \"Directeur Financier\"\n  },\n  \"sujetsMembres\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /sujetsmembres (contient nom, prenom, contacts)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sujetsmembres?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujetsmembres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bcb7bd6e-dbc4-4a83-8bed-71d420f1bed1",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const first = pm.response.json().data.content[0];",
+                  "pm.test('SujetsMembre porte les champs personne', () => {",
+                  "  pm.expect(first).to.have.property('nom');",
+                  "  pm.expect(first).to.have.property('prenom');",
+                  "  pm.expect(first).to.have.property('telephone');",
+                  "  pm.expect(first).to.have.property('email');",
+                  "  pm.expect(first).to.have.property('whatsapp');",
+                  "  pm.expect(first).to.have.property('adresse');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sujetsmembres/{id} (E7 - Detail d'une personne)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sujetsmembres/{{idSujetMembre}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujetsmembres",
+                "{{idSujetMembre}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fb203d6e-7fcc-404f-af96-155668ad7138",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /sujetsmembres/search (E2, E7 - Recherche personne)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sujetsmembres/search?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujetsmembres",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Rakoto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2fef88db-c20f-4cf3-8858-fac954a7fcba",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /membres/{id}/sujetsmembres (E6, E9 - Collaborateurs d'un membre)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres/{{idMembre}}/sujetsmembres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres",
+                "{{idMembre}}",
+                "sujetsmembres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "44dcbfcb-8928-4e35-b685-2f8481ae4954",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const first = pm.response.json().data.content[0];",
+                  "pm.test('Noms FK propres (idMembre, idSecteur, idSujet)', () => {",
+                  "  pm.expect(first).to.have.property('idMembre');",
+                  "  pm.expect(first.idMembre).to.have.property('idSecteur');",
+                  "  pm.expect(first).to.have.property('idSujet');",
+                  "  pm.expect(first).to.not.have.property('idmembreMembres');",
+                  "  pm.expect(first).to.not.have.property('idsujetSujets');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /sujetsmembres (ajouter responsable - ecriture / multi-responsables)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sujetsmembres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujetsmembres"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idMembre\": {\n    \"id\": 1\n  },\n  \"idSujet\": {\n    \"id\": 1\n  },\n  \"nom\": \"Andria\",\n  \"prenom\": \"Lova\",\n  \"telephone\": \"+261 34 00 000 99\",\n  \"email\": \"lova.andria@example.com\",\n  \"whatsapp\": \"+261 34 00 000 99\",\n  \"adresse\": \"Antananarivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Permet aussi de verifier le retrait de la contrainte UNIQUE (id_membre, id_sujet)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Rendez-vous (E1-E6)",
+      "item": [
+        {
+          "name": "GET /vrendezvous (E3 - Liste Tous)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous?page=0&size=10&sortParam=idRendezVous,asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortParam",
+                  "value": "idRendezVous,asc"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d32178c7-039e-4367-8a28-c58c93d24852",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /vrendezvous/{id} (E5 - Fiche complete + vue synchronisee)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous/{{idRendezVous}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous",
+                "{{idRendezVous}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "90e92fdf-a0ad-4ae5-8ec1-015ade58da20",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json().data;",
+                  "pm.test('Champs receveur remontent bien de la vue', () => {",
+                  "  pm.expect(r).to.have.property('nomReceveur');",
+                  "  pm.expect(r).to.have.property('fonctionReceveur');",
+                  "  pm.expect(r).to.have.property('emailReceveur');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /vrendezvous/search (E3 - Onglet Recus : idMembreReceveur)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous/search?page=0&size=10&sortParam=idRendezVous,asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortParam",
+                  "value": "idRendezVous,asc"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idMembreReceveur\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5f7000e2-e2e8-41a2-ba62-bf6fcf174a85",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /vrendezvous/search (E4 - Onglet Envoyes : idDemandeur)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous/search?page=0&size=10&sortParam=idRendezVous,asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortParam",
+                  "value": "idRendezVous,asc"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idDemandeur\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "dec2c1ce-a2a7-4499-acf5-e65295dbdd09",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /vrendezvousacceptes (E3, E4 - Accepte)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvousacceptes?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvousacceptes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /vrendezvousenattentes (E1, E3, E4 - En attente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvousenattentes?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvousenattentes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /vrendezvousrefuses (E3, E4 - Refuse)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvousrefuses?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvousrefuses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /vrendezvousannules (Annule)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvousannules?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvousannules"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /rendezvous (E6 - Creation demande - ecriture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendezvous",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendezvous"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idDemandeur\": {\n    \"id\": 1\n  },\n  \"idReceveur\": {\n    \"id\": 2\n  },\n  \"contexte\": \"Demande de rendez-vous B2B\",\n  \"dateRdv\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /rendezvous/{id} (E2, E5 - Fixer date retenue - ecriture)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendezvous/{{idRendezVous}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendezvous",
+                "{{idRendezVous}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idDemandeur\": {\n    \"id\": 1\n  },\n  \"idReceveur\": {\n    \"id\": 2\n  },\n  \"contexte\": \"Date confirmee\",\n  \"dateRdv\": \"2026-12-20T14:30:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /statutrendezvous (E2, E3, E5 - Accepter/Refuser/Annuler - ecriture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/statutrendezvous",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statutrendezvous"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRendezVous\": {\n    \"id\": 1\n  },\n  \"idStatut\": {\n    \"id\": 2\n  },\n  \"date\": \"2026-12-15T10:00:00\",\n  \"remarque\": \"Rendez-vous accepte\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "idStatut.id : 1=en attente, 2=accepter, 3=refuser, 4=annuler"
+          },
+          "response": []
+        },
+        {
+          "name": "POST /choixhorairedemandeurs (E2, E5, E6 - Proposer creneau - ecriture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/choixhorairedemandeurs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "choixhorairedemandeurs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRendezVous\": {\n    \"id\": 1\n  },\n  \"dateChoix\": \"2026-12-21T09:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /choixhorairedemandeurs/{id} (E5 - Modifier creneau - ecriture)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/choixhorairedemandeurs/{{idChoixHoraire}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "choixhorairedemandeurs",
+                "{{idChoixHoraire}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRendezVous\": {\n    \"id\": 1\n  },\n  \"dateChoix\": \"2026-12-22T10:30:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /choixhorairedemandeurs/{id} (E5 - Supprimer creneau - ecriture)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/choixhorairedemandeurs/{{idChoixHoraire}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "choixhorairedemandeurs",
+                "{{idChoixHoraire}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Offres & Services (E1, E9)",
+      "item": [
+        {
+          "name": "GET /typeoffres (E1, E9)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/typeoffres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "typeoffres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /offres/search (E9)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/offres/search?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "offres",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idMembre\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /offres/{id} (E9)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/offres/{{idOffre}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "offres",
+                "{{idOffre}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /offres/{id}/histooffres (E9)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/offres/{{idOffre}}/histooffres?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "offres",
+                "{{idOffre}}",
+                "histooffres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /membres/{id}/offres (E9)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres/{{idMembre}}/offres?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres",
+                "{{idMembre}}",
+                "offres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /statutoffres (E9 - Referentiel statuts offres)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/statutoffres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statutoffres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bac2a8a5-6c6e-4b3e-ad4e-907c4aab47b4",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Entreprises, Secteurs & Activites (E2, E7, E8, E9)",
+      "item": [
+        {
+          "name": "GET /membres (E8 - Annuaire des entreprises)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8be30885-3a8b-4501-ba49-08b29a2e4964",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /membres/{id} (E6, E8, E9 - Fiche entreprise)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres/{{idMembre}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres",
+                "{{idMembre}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "15fe7c21-6dde-4a08-98bb-8440462eaabf",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /membres/search (E2, E7, E8 - Recherche & filtre ville/adresse)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/membres/search?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adresse\": \"Antananarivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e5deb36d-17a3-45f5-ada8-c880e518b01e",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /membres/{id}/activitesmembres (E9 - Activites de l'entreprise)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres/{{idMembre}}/activitesmembres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres",
+                "{{idMembre}}",
+                "activitesmembres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f5ba0878-986a-456f-a61a-6c02cb5762c9",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /secteurs (E7, E8 - Liste des secteurs)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/secteurs?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "secteurs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b0817d62-30eb-49c3-98df-13a0dd5d660e",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /secteurs/{id}/membres (E7, E8 - Entreprises d'un secteur)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/secteurs/{{idSecteur}}/membres?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "secteurs",
+                "{{idSecteur}}",
+                "membres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f9cbcb86-abdc-4390-ae39-01e18e6e6fc4",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /secteurs/search (E2 - Recherche secteur)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/secteurs/search?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "secteurs",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libele\": \"Informatique\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "facc5466-ea02-49e5-9cad-89252117509b",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /activites (E9 - Referentiel activites)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activites?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activites"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b392e0b3-cc3f-44c7-9726-ba4d334f0c66",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 - Tests Securite (Sans token / Token invalide)",
+      "item": [
+        {
+          "name": "GET /vrendezvous (SANS token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /sujetsmembres (SANS token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sujetsmembres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sujetsmembres"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /typeoffres (SANS token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/typeoffres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "typeoffres"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /vrendezvous (TOKEN INVALIDE)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid-token",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /statuts (route protegee SANS token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/statuts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statuts"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 - CORS, Referentiels & Logout",
+      "item": [
+        {
+          "name": "OPTIONS /vrendezvous (CORS Preflight)",
+          "request": {
+            "method": "OPTIONS",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "http://localhost:5173",
+                "type": "text"
+              },
+              {
+                "key": "Access-Control-Request-Method",
+                "value": "GET",
+                "type": "text"
+              },
+              {
+                "key": "Access-Control-Request-Headers",
+                "value": "Authorization, Content-Type",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vrendezvous",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vrendezvous"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /statuts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/statuts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statuts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /membres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/membres?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "membres"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /secteurs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/secteurs?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "secteurs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
