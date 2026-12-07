@@ -467,7 +467,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   MembreSearch object = new MembreSearch();
-  object.setIdsecteurSecteurs(secteur);
+  object.setIdSecteur(secteur);
   
   Page<Membre> membresData = membreService.getAllMembre(pageable, object);
   

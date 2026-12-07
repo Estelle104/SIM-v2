@@ -28,7 +28,7 @@
             <EntityTable
               :entity-model="ciblesOffreEntity"
               :entity-search-fields="ciblesOffreSearchFields"
-              :default-active-filters="['idoffreOffres']"
+              :default-active-filters="['idOffre']"
               :searchFn="getCiblesOffresData"
               :getPaginationData="ciblesOffreGetPaginationData"
               :listComponent="CiblesOffreList"
@@ -50,7 +50,7 @@
             <EntityTable
               :entity-model="histoOffreEntity"
               :entity-search-fields="histoOffreSearchFields"
-              :default-active-filters="['idoffreOffres']"
+              :default-active-filters="['idOffre']"
               :searchFn="getHistoOffresData"
               :getPaginationData="histoOffreGetPaginationData"
               :listComponent="HistoOffreList"
@@ -108,7 +108,7 @@ const getCiblesOffresData = async (
   return await getAllCiblesOffresByOffreId(pathId, unpagined, pagination, sortFields)
 }
 const ciblesOffreSearchFields = ref<EntitySearchField[]>(CiblesOffre.getAllSearchFieldsMetadata())
-const ciblesOffreEntity = ref<Record<string, unknown>>({ idoffreOffres: pathId })
+const ciblesOffreEntity = ref<Record<string, unknown>>({ idOffre: pathId })
 const {
   histoOffres,
   getAllHistoOffresByOffreId,
@@ -124,7 +124,7 @@ const getHistoOffresData = async (
   return await getAllHistoOffresByOffreId(pathId, unpagined, pagination, sortFields)
 }
 const histoOffreSearchFields = ref<EntitySearchField[]>(HistoOffre.getAllSearchFieldsMetadata())
-const histoOffreEntity = ref<Record<string, unknown>>({ idoffreOffres: pathId })
+const histoOffreEntity = ref<Record<string, unknown>>({ idOffre: pathId })
 
 onMounted(async () => {
   const result = await getOffreById(pathId)

@@ -129,31 +129,31 @@ public Membre createFullMembre(Membre membre, List<ActivitesMembre> activitesMem
     membre = membreRepository.save(membre);
     
     for (ActivitesMembre activitesMembre : activitesMembres) {
-      activitesMembre.setIdmembreMembres(membre);
+      activitesMembre.setIdMembre(membre);
       activitesMembre.setId(null);
     }
     
     activitesMembreRepository.saveAll(activitesMembres);
     for (CiblesOffre ciblesOffre : ciblesOffres) {
-      ciblesOffre.setIdmembreMembres(membre);
+      ciblesOffre.setIdMembre(membre);
       ciblesOffre.setId(null);
     }
     
     ciblesOffreRepository.saveAll(ciblesOffres);
     for (Offre offre : offres) {
-      offre.setIdmembreMembres(membre);
+      offre.setIdMembre(membre);
       offre.setId(null);
     }
     
     offreRepository.saveAll(offres);
     for (RendezVou rendezVou : rendezVous) {
-      rendezVou.setIddemandeurMembres(membre);
+      rendezVou.setIdDemandeur(membre);
       rendezVou.setId(null);
     }
     
     rendezVouRepository.saveAll(rendezVous);
     for (SujetsMembre sujetsMembre : sujetsMembres) {
-      sujetsMembre.setIdmembreMembres(membre);
+      sujetsMembre.setIdMembre(membre);
       sujetsMembre.setId(null);
     }
     
@@ -178,7 +178,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     membre.setId(id);
     membre = membreRepository.save(membre);
 
-    List<ActivitesMembre> existingActivitesMembres = activitesMembreRepository.findByIdmembreMembres(membre);
+    List<ActivitesMembre> existingActivitesMembres = activitesMembreRepository.findByIdMembre(membre);
 
     List<ActivitesMembre> activitesMembresToDelete = existingActivitesMembres.stream()
       .filter(existing -> activitesMembres.stream()
@@ -189,7 +189,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     }
 
     for (ActivitesMembre activitesMembre : activitesMembres) {
-      activitesMembre.setIdmembreMembres(membre);
+      activitesMembre.setIdMembre(membre);
       
       if (activitesMembre.getId() != null && 
           existingActivitesMembres.stream()
@@ -200,7 +200,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
           activitesMembreRepository.save(activitesMembre);
       }
     }
-    List<CiblesOffre> existingCiblesOffres = ciblesOffreRepository.findByIdmembreMembres(membre);
+    List<CiblesOffre> existingCiblesOffres = ciblesOffreRepository.findByIdMembre(membre);
 
     List<CiblesOffre> ciblesOffresToDelete = existingCiblesOffres.stream()
       .filter(existing -> ciblesOffres.stream()
@@ -211,7 +211,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     }
 
     for (CiblesOffre ciblesOffre : ciblesOffres) {
-      ciblesOffre.setIdmembreMembres(membre);
+      ciblesOffre.setIdMembre(membre);
       
       if (ciblesOffre.getId() != null && 
           existingCiblesOffres.stream()
@@ -222,7 +222,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
           ciblesOffreRepository.save(ciblesOffre);
       }
     }
-    List<Offre> existingOffres = offreRepository.findByIdmembreMembres(membre);
+    List<Offre> existingOffres = offreRepository.findByIdMembre(membre);
 
     List<Offre> offresToDelete = existingOffres.stream()
       .filter(existing -> offres.stream()
@@ -233,7 +233,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     }
 
     for (Offre offre : offres) {
-      offre.setIdmembreMembres(membre);
+      offre.setIdMembre(membre);
       
       if (offre.getId() != null && 
           existingOffres.stream()
@@ -244,7 +244,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
           offreRepository.save(offre);
       }
     }
-    List<RendezVou> existingRendezVous = rendezVouRepository.findByIddemandeurMembres(membre);
+    List<RendezVou> existingRendezVous = rendezVouRepository.findByIdDemandeur(membre);
 
     List<RendezVou> rendezVousToDelete = existingRendezVous.stream()
       .filter(existing -> rendezVous.stream()
@@ -255,7 +255,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     }
 
     for (RendezVou rendezVou : rendezVous) {
-      rendezVou.setIddemandeurMembres(membre);
+      rendezVou.setIdDemandeur(membre);
       
       if (rendezVou.getId() != null && 
           existingRendezVous.stream()
@@ -266,7 +266,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
           rendezVouRepository.save(rendezVou);
       }
     }
-    List<SujetsMembre> existingSujetsMembres = sujetsMembreRepository.findByIdmembreMembres(membre);
+    List<SujetsMembre> existingSujetsMembres = sujetsMembreRepository.findByIdMembre(membre);
 
     List<SujetsMembre> sujetsMembresToDelete = existingSujetsMembres.stream()
       .filter(existing -> sujetsMembres.stream()
@@ -277,7 +277,7 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
     }
 
     for (SujetsMembre sujetsMembre : sujetsMembres) {
-      sujetsMembre.setIdmembreMembres(membre);
+      sujetsMembre.setIdMembre(membre);
       
       if (sujetsMembre.getId() != null && 
           existingSujetsMembres.stream()
@@ -306,27 +306,27 @@ public Membre updateFullMembre(Integer id, Membre membre, List<ActivitesMembre> 
   .orElseThrow(() -> new ResourceNotFoundException(
   "Membre not found with id: " + id));
         
-        List<ActivitesMembre> activitesMembresToDelete = activitesMembreRepository.findByIdmembreMembres(membre);
+        List<ActivitesMembre> activitesMembresToDelete = activitesMembreRepository.findByIdMembre(membre);
         
         if (!activitesMembresToDelete.isEmpty()) {
             activitesMembreRepository.deleteAll(activitesMembresToDelete);
         }
-        List<CiblesOffre> ciblesOffresToDelete = ciblesOffreRepository.findByIdmembreMembres(membre);
+        List<CiblesOffre> ciblesOffresToDelete = ciblesOffreRepository.findByIdMembre(membre);
         
         if (!ciblesOffresToDelete.isEmpty()) {
             ciblesOffreRepository.deleteAll(ciblesOffresToDelete);
         }
-        List<Offre> offresToDelete = offreRepository.findByIdmembreMembres(membre);
+        List<Offre> offresToDelete = offreRepository.findByIdMembre(membre);
         
         if (!offresToDelete.isEmpty()) {
             offreRepository.deleteAll(offresToDelete);
         }
-        List<RendezVou> rendezVousToDelete = rendezVouRepository.findByIddemandeurMembres(membre);
+        List<RendezVou> rendezVousToDelete = rendezVouRepository.findByIdDemandeur(membre);
         
         if (!rendezVousToDelete.isEmpty()) {
             rendezVouRepository.deleteAll(rendezVousToDelete);
         }
-        List<SujetsMembre> sujetsMembresToDelete = sujetsMembreRepository.findByIdmembreMembres(membre);
+        List<SujetsMembre> sujetsMembresToDelete = sujetsMembreRepository.findByIdMembre(membre);
         
         if (!sujetsMembresToDelete.isEmpty()) {
             sujetsMembreRepository.deleteAll(sujetsMembresToDelete);

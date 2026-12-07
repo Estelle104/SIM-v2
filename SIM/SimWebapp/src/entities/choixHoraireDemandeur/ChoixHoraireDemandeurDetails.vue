@@ -12,10 +12,10 @@
             </div>
           </div>
           <div>
-            <label for="choixHoraireDemandeurIdrendezvousRendezVous" class="block text-sm font-medium mb-1">Rendez vou</label>
-            <div id="choixHoraireDemandeurIdrendezvousRendezVous" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="choixHoraireDemandeurIdRendezVous" class="block text-sm font-medium mb-1">Rendez vou</label>
+            <div id="choixHoraireDemandeurIdRendezVous" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ choixHoraireDemandeur.idrendezvousRendezVous?.getKeyValue() ?? '' }}</span>
+              <span>{{ choixHoraireDemandeur.idRendezVous?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

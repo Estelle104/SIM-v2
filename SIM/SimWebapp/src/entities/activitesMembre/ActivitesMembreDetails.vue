@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="activitesMembreIdmembreMembres" class="block text-sm font-medium mb-1">Membre</label>
-            <div id="activitesMembreIdmembreMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="activitesMembreIdMembre" class="block text-sm font-medium mb-1">Membre</label>
+            <div id="activitesMembreIdMembre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ activitesMembre.idmembreMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ activitesMembre.idMembre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="activitesMembreIdactiviteActivites" class="block text-sm font-medium mb-1">Activite</label>
-            <div id="activitesMembreIdactiviteActivites" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="activitesMembreIdActivite" class="block text-sm font-medium mb-1">Activite</label>
+            <div id="activitesMembreIdActivite" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ activitesMembre.idactiviteActivites?.getKeyValue() ?? '' }}</span>
+              <span>{{ activitesMembre.idActivite?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

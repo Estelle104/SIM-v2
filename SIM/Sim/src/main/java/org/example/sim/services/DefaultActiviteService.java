@@ -113,7 +113,7 @@ public Activite createFullActivite(Activite activite, List<ActivitesMembre> acti
     activite = activiteRepository.save(activite);
     
     for (ActivitesMembre activitesMembre : activitesMembres) {
-      activitesMembre.setIdactiviteActivites(activite);
+      activitesMembre.setIdActivite(activite);
       activitesMembre.setId(null);
     }
     
@@ -138,7 +138,7 @@ public Activite updateFullActivite(Integer id, Activite activite, List<Activites
     activite.setId(id);
     activite = activiteRepository.save(activite);
 
-    List<ActivitesMembre> existingActivitesMembres = activitesMembreRepository.findByIdactiviteActivites(activite);
+    List<ActivitesMembre> existingActivitesMembres = activitesMembreRepository.findByIdActivite(activite);
 
     List<ActivitesMembre> activitesMembresToDelete = existingActivitesMembres.stream()
       .filter(existing -> activitesMembres.stream()
@@ -149,7 +149,7 @@ public Activite updateFullActivite(Integer id, Activite activite, List<Activites
     }
 
     for (ActivitesMembre activitesMembre : activitesMembres) {
-      activitesMembre.setIdactiviteActivites(activite);
+      activitesMembre.setIdActivite(activite);
       
       if (activitesMembre.getId() != null && 
           existingActivitesMembres.stream()
@@ -178,7 +178,7 @@ public Activite updateFullActivite(Integer id, Activite activite, List<Activites
   .orElseThrow(() -> new ResourceNotFoundException(
   "Activite not found with id: " + id));
         
-        List<ActivitesMembre> activitesMembresToDelete = activitesMembreRepository.findByIdactiviteActivites(activite);
+        List<ActivitesMembre> activitesMembresToDelete = activitesMembreRepository.findByIdActivite(activite);
         
         if (!activitesMembresToDelete.isEmpty()) {
             activitesMembreRepository.deleteAll(activitesMembresToDelete);

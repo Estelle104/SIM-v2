@@ -25,24 +25,24 @@ public class OffreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idtypeoffreTypeOffres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idTypeOffre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdtypeoffreTypeOffres()!=null){
+            if(object.getIdTypeOffre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idtypeoffreTypeOffres"), object.getIdtypeoffreTypeOffres()
+                        root.get("idTypeOffre"), object.getIdTypeOffre()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idmembreMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idMembre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdmembreMembres()!=null){
+            if(object.getIdMembre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idmembreMembres"), object.getIdmembreMembres()
+                        root.get("idMembre"), object.getIdMembre()
                     )
                 );
             }

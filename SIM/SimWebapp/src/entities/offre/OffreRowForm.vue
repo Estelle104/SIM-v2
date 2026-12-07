@@ -19,9 +19,9 @@ const emit = defineEmits<{
 
 const formModel = ref<OffreFormDTO>(OffreFormDTO.parse(props.offre))
 
-const idtypeoffreTypeOffresSearchField = Offre.getSearchFieldByKey('idtypeoffreTypeOffres')
-const idtypeoffreTypeOffresDefaultValue = props.offre
-? (props.offre?.idtypeoffreTypeOffres?.getReferenceValue?.() ?? undefined)
+const idTypeOffreSearchField = Offre.getSearchFieldByKey('idTypeOffre')
+const idTypeOffreDefaultValue = props.offre
+? (props.offre?.idTypeOffre?.getReferenceValue?.() ?? undefined)
 : undefined      
 
 
@@ -47,16 +47,16 @@ onMounted(() => {
     </td>
     <td>
       <GenesisSelectSearchCriteria
-        v-if="idtypeoffreTypeOffresSearchField?.multicriteriaSelect"
-        :violation="violations ? violations['idtypeoffreTypeOffres'] : undefined"
+        v-if="idTypeOffreSearchField?.multicriteriaSelect"
+        :violation="violations ? violations['idTypeOffre'] : undefined"
         placeholder="Select Idtypeoffre type offres"
-        key="OffreIdtypeoffreTypeOffres"
-        :search-function="idtypeoffreTypeOffresSearchField?.multicriteriaSelect.searchFunction"
-        :filters="idtypeoffreTypeOffresSearchField?.multicriteriaSelect.filters"
-        :default-value="idtypeoffreTypeOffresDefaultValue"
+        key="OffreIdTypeOffre"
+        :search-function="idTypeOffreSearchField?.multicriteriaSelect.searchFunction"
+        :filters="idTypeOffreSearchField?.multicriteriaSelect.filters"
+        :default-value="idTypeOffreDefaultValue"
         @option-selected="
           (selectedValue) => {
-            formModel.idtypeoffreTypeOffres = String(selectedValue)
+            formModel.idTypeOffre = String(selectedValue)
             updateModel()
           }
         "

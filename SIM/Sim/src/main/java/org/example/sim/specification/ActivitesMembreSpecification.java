@@ -25,24 +25,24 @@ public class ActivitesMembreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idmembreMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idMembre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdmembreMembres()!=null){
+            if(object.getIdMembre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idmembreMembres"), object.getIdmembreMembres()
+                        root.get("idMembre"), object.getIdMembre()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idactiviteActivites | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idActivite | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdactiviteActivites()!=null){
+            if(object.getIdActivite()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idactiviteActivites"), object.getIdactiviteActivites()
+                        root.get("idActivite"), object.getIdActivite()
                     )
                 );
             }

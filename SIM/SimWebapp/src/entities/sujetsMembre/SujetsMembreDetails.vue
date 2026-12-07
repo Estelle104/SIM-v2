@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="sujetsMembreIdmembreMembres" class="block text-sm font-medium mb-1">Membre</label>
-            <div id="sujetsMembreIdmembreMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="sujetsMembreIdMembre" class="block text-sm font-medium mb-1">Membre</label>
+            <div id="sujetsMembreIdMembre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ sujetsMembre.idmembreMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ sujetsMembre.idMembre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="sujetsMembreIdsujetSujets" class="block text-sm font-medium mb-1">Sujet</label>
-            <div id="sujetsMembreIdsujetSujets" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="sujetsMembreIdSujet" class="block text-sm font-medium mb-1">Sujet</label>
+            <div id="sujetsMembreIdSujet" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ sujetsMembre.idsujetSujets?.getKeyValue() ?? '' }}</span>
+              <span>{{ sujetsMembre.idSujet?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

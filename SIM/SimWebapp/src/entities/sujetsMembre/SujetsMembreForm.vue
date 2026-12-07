@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idmembre membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idmembreMembresSearchField?.multicriteriaSelect"
+            v-if="idMembreSearchField?.multicriteriaSelect"
             label="Idmembre membres"
-            key="sujetsMembreIdmembreMembres"
-            :search-function="idmembreMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idmembreMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="idmembreMembresDefaultValue"
-            :violation="violations ? violations['idmembreMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idmembreMembres = String(selectedValue))"
+            key="sujetsMembreIdMembre"
+            :search-function="idMembreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idMembreSearchField?.multicriteriaSelect.filters"
+            :default-value="idMembreDefaultValue"
+            :violation="violations ? violations['idMembre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idMembre = String(selectedValue))"
           />
           
           <!-- Idsujet sujets FK -->
           <GenesisSelectSearchCriteria
-            v-if="idsujetSujetsSearchField?.multicriteriaSelect"
+            v-if="idSujetSearchField?.multicriteriaSelect"
             label="Idsujet sujets"
-            key="sujetsMembreIdsujetSujets"
-            :search-function="idsujetSujetsSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idsujetSujetsSearchField?.multicriteriaSelect.filters"
-            :default-value="idsujetSujetsDefaultValue"
-            :violation="violations ? violations['idsujetSujets'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idsujetSujets = String(selectedValue))"
+            key="sujetsMembreIdSujet"
+            :search-function="idSujetSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idSujetSearchField?.multicriteriaSelect.filters"
+            :default-value="idSujetDefaultValue"
+            :violation="violations ? violations['idSujet'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idSujet = String(selectedValue))"
           />
 
           <GenesisInput
@@ -112,13 +112,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<SujetsMembreFormDTO>>({ ...SujetsMembreFormDTO.parse(props.sujetsMembre) })
 
-const idmembreMembresSearchField = SujetsMembre.getSearchFieldByKey('idmembreMembres')
-const idmembreMembresDefaultValue = props.sujetsMembre
-? (props.sujetsMembre?.idmembreMembres?.getKeyValue?.() ?? undefined)
+const idMembreSearchField = SujetsMembre.getSearchFieldByKey('idMembre')
+const idMembreDefaultValue = props.sujetsMembre
+? (props.sujetsMembre?.idMembre?.getKeyValue?.() ?? undefined)
 : undefined
-const idsujetSujetsSearchField = SujetsMembre.getSearchFieldByKey('idsujetSujets')
-const idsujetSujetsDefaultValue = props.sujetsMembre
-? (props.sujetsMembre?.idsujetSujets?.getKeyValue?.() ?? undefined)
+const idSujetSearchField = SujetsMembre.getSearchFieldByKey('idSujet')
+const idSujetDefaultValue = props.sujetsMembre
+? (props.sujetsMembre?.idSujet?.getKeyValue?.() ?? undefined)
 : undefined
 
 

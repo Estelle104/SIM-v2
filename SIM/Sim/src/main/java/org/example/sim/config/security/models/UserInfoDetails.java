@@ -23,8 +23,8 @@ public class UserInfoDetails implements UserDetails {
     this.username = user.getName(); // Assuming 'name' is used as 'username'
     this.password = user.getPassword();
     this.email = user.getEmail();
-    this.idMembre = user.getMembre() != null ? user.getMembre().getId() : null;
-    this.authorities = Stream.of(user.getRoleidRoleEntity().getName().split(","))
+    this.idMembre = user.getIdMembre() != null ? user.getIdMembre().getId() : null;
+    this.authorities = Stream.of(user.getIdRoleEntity().getName().split(","))
     .map(SimpleGrantedAuthority::new)
     .collect(Collectors.toList());
   }

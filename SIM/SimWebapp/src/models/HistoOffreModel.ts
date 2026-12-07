@@ -8,27 +8,27 @@ import * as statutOffreService from '@/services/StatutOffreService'
 
 export interface IHistoOffre {
   id?: number
-  idoffreOffres?: Offre
-  idstatutoffreStatutOffres?: StatutOffre
+  idOffre?: Offre
+  idStatutOffre?: StatutOffre
   date?: Date
   remarque?: string
 }
 
 export class HistoOffre extends BaseModel implements IHistoOffre {
   id?: number
-  idoffreOffres?: Offre
-  idstatutoffreStatutOffres?: StatutOffre
+  idOffre?: Offre
+  idStatutOffre?: StatutOffre
   date?: Date
   remarque?: string
 
   constructor(data?: Partial<IHistoOffre>) {
     super()
     this.id = data?.id
-    this.idoffreOffres = data?.idoffreOffres
-      ? new Offre(data?.idoffreOffres)
+    this.idOffre = data?.idOffre
+      ? new Offre(data?.idOffre)
       : undefined
-    this.idstatutoffreStatutOffres = data?.idstatutoffreStatutOffres
-      ? new StatutOffre(data?.idstatutoffreStatutOffres)
+    this.idStatutOffre = data?.idStatutOffre
+      ? new StatutOffre(data?.idStatutOffre)
       : undefined
     this.date = data?.date
     this.remarque = data?.remarque
@@ -62,7 +62,7 @@ export class HistoOffre extends BaseModel implements IHistoOffre {
     },
     
     {
-      key: 'idoffreOffres',
+      key: 'idOffre',
       label: 'Offre',
       type: 'select',
       searchKey: Offre.getKey(),
@@ -77,7 +77,7 @@ export class HistoOffre extends BaseModel implements IHistoOffre {
     },
     
     {
-      key: 'idstatutoffreStatutOffres',
+      key: 'idStatutOffre',
       label: 'Statut offre',
       type: 'select',
       searchKey: StatutOffre.getKey(),
@@ -113,18 +113,18 @@ export class HistoOffre extends BaseModel implements IHistoOffre {
 
 export class HistoOffreFormDTO {
   id?: number
-  idoffreOffres?: string
+  idOffre?: string
   
-  idstatutoffreStatutOffres?: string
+  idStatutOffre?: string
   
   date?: Date
   remarque?: string
 
   constructor(data?: Partial<HistoOffreFormDTO>) {
     this.id = data?.id
-    this.idoffreOffres = data?.idoffreOffres ?? ""
+    this.idOffre = data?.idOffre ?? ""
     
-    this.idstatutoffreStatutOffres = data?.idstatutoffreStatutOffres ?? ""
+    this.idStatutOffre = data?.idStatutOffre ?? ""
     
     this.date = data?.date
     this.remarque = data?.remarque
@@ -133,9 +133,9 @@ export class HistoOffreFormDTO {
   static parse(data?: Partial<IHistoOffre> | IHistoOffre | null) {
     const instance = new HistoOffreFormDTO()
     instance.id = data?.id
-    instance.idoffreOffres = data?.idoffreOffres?.getKeyValue()?.toString()
+    instance.idOffre = data?.idOffre?.getKeyValue()?.toString()
     
-    instance.idstatutoffreStatutOffres = data?.idstatutoffreStatutOffres?.getKeyValue()?.toString()
+    instance.idStatutOffre = data?.idStatutOffre?.getKeyValue()?.toString()
     
     instance.date = data?.date
     instance.remarque = data?.remarque
@@ -157,13 +157,13 @@ export class HistoOffreFormDTO {
       
     })
 
-    if (this.idoffreOffres && this.idoffreOffres.length > 0) {
-      const related = await offreService.getById(Number(this.idoffreOffres));
-      entity.idoffreOffres = related.data as Offre;
+    if (this.idOffre && this.idOffre.length > 0) {
+      const related = await offreService.getById(Number(this.idOffre));
+      entity.idOffre = related.data as Offre;
     }
-    if (this.idstatutoffreStatutOffres && this.idstatutoffreStatutOffres.length > 0) {
-      const related = await statutOffreService.getById(Number(this.idstatutoffreStatutOffres));
-      entity.idstatutoffreStatutOffres = related.data as StatutOffre;
+    if (this.idStatutOffre && this.idStatutOffre.length > 0) {
+      const related = await statutOffreService.getById(Number(this.idStatutOffre));
+      entity.idStatutOffre = related.data as StatutOffre;
     }
     return entity
   }

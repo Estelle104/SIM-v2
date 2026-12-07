@@ -12,8 +12,8 @@ import org.example.sim.models.Activite;
 
 public interface ActivitesMembreRepository extends JpaRepository<ActivitesMembre, Integer>, JpaSpecificationExecutor<ActivitesMembre> {
 
-List<ActivitesMembre> findByIdmembreMembres(Membre idmembreMembres);
-List<ActivitesMembre> findByIdactiviteActivites(Activite idactiviteActivites);
+List<ActivitesMembre> findByIdMembre(Membre idMembre);
+List<ActivitesMembre> findByIdActivite(Activite idActivite);
 
 
 

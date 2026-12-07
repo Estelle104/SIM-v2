@@ -8,25 +8,25 @@ import * as membreService from '@/services/MembreService'
 
 export interface ICiblesOffre {
   id?: number
-  idoffreOffres?: Offre
-  idmembreMembres?: Membre
+  idOffre?: Offre
+  idMembre?: Membre
   dateEnvoi?: Date
 }
 
 export class CiblesOffre extends BaseModel implements ICiblesOffre {
   id?: number
-  idoffreOffres?: Offre
-  idmembreMembres?: Membre
+  idOffre?: Offre
+  idMembre?: Membre
   dateEnvoi?: Date
 
   constructor(data?: Partial<ICiblesOffre>) {
     super()
     this.id = data?.id
-    this.idoffreOffres = data?.idoffreOffres
-      ? new Offre(data?.idoffreOffres)
+    this.idOffre = data?.idOffre
+      ? new Offre(data?.idOffre)
       : undefined
-    this.idmembreMembres = data?.idmembreMembres
-      ? new Membre(data?.idmembreMembres)
+    this.idMembre = data?.idMembre
+      ? new Membre(data?.idMembre)
       : undefined
     this.dateEnvoi = data?.dateEnvoi
   }
@@ -59,7 +59,7 @@ export class CiblesOffre extends BaseModel implements ICiblesOffre {
     },
     
     {
-      key: 'idoffreOffres',
+      key: 'idOffre',
       label: 'Offre',
       type: 'select',
       searchKey: Offre.getKey(),
@@ -74,7 +74,7 @@ export class CiblesOffre extends BaseModel implements ICiblesOffre {
     },
     
     {
-      key: 'idmembreMembres',
+      key: 'idMembre',
       label: 'Membre',
       type: 'select',
       searchKey: Membre.getKey(),
@@ -102,17 +102,17 @@ export class CiblesOffre extends BaseModel implements ICiblesOffre {
 
 export class CiblesOffreFormDTO {
   id?: number
-  idoffreOffres?: string
+  idOffre?: string
   
-  idmembreMembres?: string
+  idMembre?: string
   
   dateEnvoi?: Date
 
   constructor(data?: Partial<CiblesOffreFormDTO>) {
     this.id = data?.id
-    this.idoffreOffres = data?.idoffreOffres ?? ""
+    this.idOffre = data?.idOffre ?? ""
     
-    this.idmembreMembres = data?.idmembreMembres ?? ""
+    this.idMembre = data?.idMembre ?? ""
     
     this.dateEnvoi = data?.dateEnvoi
   }
@@ -120,9 +120,9 @@ export class CiblesOffreFormDTO {
   static parse(data?: Partial<ICiblesOffre> | ICiblesOffre | null) {
     const instance = new CiblesOffreFormDTO()
     instance.id = data?.id
-    instance.idoffreOffres = data?.idoffreOffres?.getKeyValue()?.toString()
+    instance.idOffre = data?.idOffre?.getKeyValue()?.toString()
     
-    instance.idmembreMembres = data?.idmembreMembres?.getKeyValue()?.toString()
+    instance.idMembre = data?.idMembre?.getKeyValue()?.toString()
     
     instance.dateEnvoi = data?.dateEnvoi
     return instance
@@ -141,13 +141,13 @@ export class CiblesOffreFormDTO {
       
     })
 
-    if (this.idoffreOffres && this.idoffreOffres.length > 0) {
-      const related = await offreService.getById(Number(this.idoffreOffres));
-      entity.idoffreOffres = related.data as Offre;
+    if (this.idOffre && this.idOffre.length > 0) {
+      const related = await offreService.getById(Number(this.idOffre));
+      entity.idOffre = related.data as Offre;
     }
-    if (this.idmembreMembres && this.idmembreMembres.length > 0) {
-      const related = await membreService.getById(Number(this.idmembreMembres));
-      entity.idmembreMembres = related.data as Membre;
+    if (this.idMembre && this.idMembre.length > 0) {
+      const related = await membreService.getById(Number(this.idMembre));
+      entity.idMembre = related.data as Membre;
     }
     return entity
   }

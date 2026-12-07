@@ -19,9 +19,9 @@ const emit = defineEmits<{
 
 const formModel = ref<StatutRendezVouFormDTO>(StatutRendezVouFormDTO.parse(props.statutRendezVou))
 
-const idrendezvousRendezVousSearchField = StatutRendezVou.getSearchFieldByKey('idrendezvousRendezVous')
-const idrendezvousRendezVousDefaultValue = props.statutRendezVou
-? (props.statutRendezVou?.idrendezvousRendezVous?.getReferenceValue?.() ?? undefined)
+const idRendezVousSearchField = StatutRendezVou.getSearchFieldByKey('idRendezVous')
+const idRendezVousDefaultValue = props.statutRendezVou
+? (props.statutRendezVou?.idRendezVous?.getReferenceValue?.() ?? undefined)
 : undefined      
 
 
@@ -47,16 +47,16 @@ onMounted(() => {
     </td>
     <td>
       <GenesisSelectSearchCriteria
-        v-if="idrendezvousRendezVousSearchField?.multicriteriaSelect"
-        :violation="violations ? violations['idrendezvousRendezVous'] : undefined"
+        v-if="idRendezVousSearchField?.multicriteriaSelect"
+        :violation="violations ? violations['idRendezVous'] : undefined"
         placeholder="Select Idrendezvous rendez vous"
-        key="StatutRendezVouIdrendezvousRendezVous"
-        :search-function="idrendezvousRendezVousSearchField?.multicriteriaSelect.searchFunction"
-        :filters="idrendezvousRendezVousSearchField?.multicriteriaSelect.filters"
-        :default-value="idrendezvousRendezVousDefaultValue"
+        key="StatutRendezVouIdRendezVous"
+        :search-function="idRendezVousSearchField?.multicriteriaSelect.searchFunction"
+        :filters="idRendezVousSearchField?.multicriteriaSelect.filters"
+        :default-value="idRendezVousDefaultValue"
         @option-selected="
           (selectedValue) => {
-            formModel.idrendezvousRendezVous = String(selectedValue)
+            formModel.idRendezVous = String(selectedValue)
             updateModel()
           }
         "

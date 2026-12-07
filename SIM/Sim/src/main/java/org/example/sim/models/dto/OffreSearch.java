@@ -1,5 +1,6 @@
 package org.example.sim.models.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.sim.models.TypeOffre;
@@ -13,9 +14,11 @@ public class OffreSearch {
 
 	private Integer id;
 
-	private TypeOffre idtypeoffreTypeOffres;
+	@JsonAlias("idtypeoffreTypeOffres")
+	private TypeOffre idTypeOffre;
 	
-	private Membre idmembreMembres;
+	@JsonAlias("idmembreMembres")
+	private Membre idMembre;
 	
 	private String titreOffre;
 	private String descriptions;

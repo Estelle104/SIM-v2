@@ -25,24 +25,24 @@ public class HistoOffreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idoffreOffres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idOffre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdoffreOffres()!=null){
+            if(object.getIdOffre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idoffreOffres"), object.getIdoffreOffres()
+                        root.get("idOffre"), object.getIdOffre()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idstatutoffreStatutOffres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idStatutOffre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdstatutoffreStatutOffres()!=null){
+            if(object.getIdStatutOffre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idstatutoffreStatutOffres"), object.getIdstatutoffreStatutOffres()
+                        root.get("idStatutOffre"), object.getIdStatutOffre()
                     )
                 );
             }

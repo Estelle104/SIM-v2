@@ -4,32 +4,32 @@
     "detail": ["id", "libele", "description"]
   },
 "activites_membres": {
-    "list": ["id", "idmembreMembres", "idactiviteActivites"],
-    "detail": ["id", "idmembreMembres", "idactiviteActivites"]
+    "list": ["id", "idMembre", "idActivite"],
+    "detail": ["id", "idMembre", "idActivite"]
   },
 "choix_horaire_demandeur": {
-    "list": ["id", "idrendezvousRendezVous", "dateChoix"],
-    "detail": ["id", "idrendezvousRendezVous", "dateChoix"]
+    "list": ["id", "idRendezVous", "dateChoix"],
+    "detail": ["id", "idRendezVous", "dateChoix"]
   },
 "cibles_offres": {
-    "list": ["id", "idoffreOffres", "idmembreMembres", "dateEnvoi"],
-    "detail": ["id", "idoffreOffres", "idmembreMembres", "dateEnvoi"]
+    "list": ["id", "idOffre", "idMembre", "dateEnvoi"],
+    "detail": ["id", "idOffre", "idMembre", "dateEnvoi"]
   },
 "histo_offres": {
-    "list": ["id", "idoffreOffres", "idstatutoffreStatutOffres", "date", "remarque"],
-    "detail": ["id", "idoffreOffres", "idstatutoffreStatutOffres", "date", "remarque"]
+    "list": ["id", "idOffre", "idStatutOffre", "date", "remarque"],
+    "detail": ["id", "idOffre", "idStatutOffre", "date", "remarque"]
   },
 "membres": {
-    "list": ["id", "idsecteurSecteurs", "intitule", "logo", "telephone", "email", "whatsapp", "adresse"],
-    "detail": ["id", "idsecteurSecteurs", "intitule", "logo", "telephone", "email", "whatsapp", "adresse"]
+    "list": ["id", "idSecteur", "intitule", "logo", "telephone", "email", "whatsapp", "adresse"],
+    "detail": ["id", "idSecteur", "intitule", "logo", "telephone", "email", "whatsapp", "adresse"]
   },
 "offres": {
-    "list": ["id", "idtypeoffreTypeOffres", "idmembreMembres", "titreOffre", "descriptions", "conditions", "dateCreation", "dateFinValidite"],
-    "detail": ["id", "idtypeoffreTypeOffres", "idmembreMembres", "titreOffre", "descriptions", "conditions", "dateCreation", "dateFinValidite"]
+    "list": ["id", "idTypeOffre", "idMembre", "titreOffre", "descriptions", "conditions", "dateCreation", "dateFinValidite"],
+    "detail": ["id", "idTypeOffre", "idMembre", "titreOffre", "descriptions", "conditions", "dateCreation", "dateFinValidite"]
   },
 "rendez_vous": {
-    "list": ["id", "iddemandeurMembres", "idreceveurSujetsMembres", "contexte", "dateRdv"],
-    "detail": ["id", "iddemandeurMembres", "idreceveurSujetsMembres", "contexte", "dateRdv"]
+    "list": ["id", "idDemandeur", "idReceveur", "contexte", "dateRdv"],
+    "detail": ["id", "idDemandeur", "idReceveur", "contexte", "dateRdv"]
   },
 "secteurs": {
     "list": ["id", "libele", "description"],
@@ -44,16 +44,16 @@
     "detail": ["id", "libele"]
   },
 "statut_rendez_vous": {
-    "list": ["id", "idrendezvousRendezVous", "idstatutStatut", "date", "remarque"],
-    "detail": ["id", "idrendezvousRendezVous", "idstatutStatut", "date", "remarque"]
+    "list": ["id", "idRendezVous", "idStatut", "date", "remarque"],
+    "detail": ["id", "idRendezVous", "idStatut", "date", "remarque"]
   },
 "sujets": {
     "list": ["id", "libele", "description", "fonction"],
     "detail": ["id", "libele", "description", "fonction"]
   },
 "sujets_membres": {
-    "list": ["id", "idmembreMembres", "idsujetSujets", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"],
-    "detail": ["id", "idmembreMembres", "idsujetSujets", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"]
+    "list": ["id", "idMembre", "idSujet", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"],
+    "detail": ["id", "idMembre", "idSujet", "nom", "prenom", "telephone", "email", "whatsapp", "adresse"]
   },
 "type_offres": {
     "list": ["id", "libele"],

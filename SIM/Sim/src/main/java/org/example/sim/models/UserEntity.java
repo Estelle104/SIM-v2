@@ -1,5 +1,6 @@
 package org.example.sim.models;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,9 +26,10 @@ public class UserEntity {
 
     @ManyToOne
     @JoinColumn(name = "role_id")
-    private RoleEntity roleidRoleEntity;
+    @JsonAlias("roleidRoleEntity")
+    private RoleEntity idRoleEntity;
 
     @ManyToOne
     @JoinColumn(name = "id_membre")
-    private Membre membre;
+    private Membre idMembre;
 }

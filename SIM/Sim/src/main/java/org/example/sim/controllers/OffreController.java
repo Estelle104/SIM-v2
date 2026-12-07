@@ -474,7 +474,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   CiblesOffreSearch object = new CiblesOffreSearch();
-  object.setIdoffreOffres(offre);
+  object.setIdOffre(offre);
   
   Page<CiblesOffre> ciblesOffresData = ciblesoffreService.getAllCiblesOffre(pageable, object);
   
@@ -544,7 +544,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   HistoOffreSearch object = new HistoOffreSearch();
-  object.setIdoffreOffres(offre);
+  object.setIdOffre(offre);
   
   Page<HistoOffre> histoOffresData = histooffreService.getAllHistoOffre(pageable, object);
   

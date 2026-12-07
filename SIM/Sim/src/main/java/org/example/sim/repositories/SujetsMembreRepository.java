@@ -12,8 +12,8 @@ import org.example.sim.models.Sujet;
 
 public interface SujetsMembreRepository extends JpaRepository<SujetsMembre, Integer>, JpaSpecificationExecutor<SujetsMembre> {
 
-List<SujetsMembre> findByIdmembreMembres(Membre idmembreMembres);
-List<SujetsMembre> findByIdsujetSujets(Sujet idsujetSujets);
-SujetsMembre findFirstByIdmembreMembresAndIdsujetSujets(Membre idmembreMembres, Sujet idsujetSujets);
+List<SujetsMembre> findByIdMembre(Membre idMembre);
+List<SujetsMembre> findByIdSujet(Sujet idSujet);
+SujetsMembre findFirstByIdMembreAndIdSujet(Membre idMembre, Sujet idSujet);
 
 }

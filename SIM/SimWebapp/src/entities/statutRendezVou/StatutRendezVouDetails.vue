@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="statutRendezVouIdrendezvousRendezVous" class="block text-sm font-medium mb-1">Rendez vou</label>
-            <div id="statutRendezVouIdrendezvousRendezVous" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="statutRendezVouIdRendezVous" class="block text-sm font-medium mb-1">Rendez vou</label>
+            <div id="statutRendezVouIdRendezVous" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ statutRendezVou.idrendezvousRendezVous?.getKeyValue() ?? '' }}</span>
+              <span>{{ statutRendezVou.idRendezVous?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="statutRendezVouIdstatutStatut" class="block text-sm font-medium mb-1">Statut</label>
-            <div id="statutRendezVouIdstatutStatut" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="statutRendezVouIdStatut" class="block text-sm font-medium mb-1">Statut</label>
+            <div id="statutRendezVouIdStatut" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ statutRendezVou.idstatutStatut?.getKeyValue() ?? '' }}</span>
+              <span>{{ statutRendezVou.idStatut?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

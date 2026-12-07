@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="rendezVouIddemandeurMembres" class="block text-sm font-medium mb-1">Membre</label>
-            <div id="rendezVouIddemandeurMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="rendezVouIdDemandeur" class="block text-sm font-medium mb-1">Membre</label>
+            <div id="rendezVouIdDemandeur" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ rendezVou.iddemandeurMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ rendezVou.idDemandeur?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="rendezVouIdreceveurSujetsMembres" class="block text-sm font-medium mb-1">Sujets membre</label>
-            <div id="rendezVouIdreceveurSujetsMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="rendezVouIdReceveur" class="block text-sm font-medium mb-1">Sujets membre</label>
+            <div id="rendezVouIdReceveur" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ rendezVou.idreceveurSujetsMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ rendezVou.idReceveur?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

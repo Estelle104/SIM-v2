@@ -178,15 +178,15 @@ public class UserAuthController {
   public ResponseEntity<RestResponse<String>> addNewUser(@RequestBody UserRegisterRequest userRequest) {
     try {
       UserEntity user = userRequest.get();
-      if (user.getRoleidRoleEntity() == null) {
+      if (user.getIdRoleEntity() == null) {
         var role = roleEntityRepository.findAllByName("ROLE_ADMIN")
         .orElseThrow(() -> new IllegalArgumentException("Default role ROLE_ADMIN not found"));
-        user.setRoleidRoleEntity(role);
+        user.setIdRoleEntity(role);
       }
       if (userRequest.getIdMembre() != null) {
         Membre membre = membreRepository.findById(userRequest.getIdMembre())
         .orElseThrow(() -> new IllegalArgumentException("Membre not found with id: " + userRequest.getIdMembre()));
-        user.setMembre(membre);
+        user.setIdMembre(membre);
       }
       String result = userInfoService.addUser(user);
       return ResponseEntity.ok(RestResponse.buildSuccessResponse(HttpStatus.OK, "User registered successfully", result));

@@ -8,8 +8,8 @@ import * as membreService from '@/services/MembreService'
 
 export interface IOffre {
   id?: number
-  idtypeoffreTypeOffres?: TypeOffre
-  idmembreMembres?: Membre
+  idTypeOffre?: TypeOffre
+  idMembre?: Membre
   titreOffre?: string
   descriptions?: string
   conditions?: string
@@ -19,8 +19,8 @@ export interface IOffre {
 
 export class Offre extends BaseModel implements IOffre {
   id?: number
-  idtypeoffreTypeOffres?: TypeOffre
-  idmembreMembres?: Membre
+  idTypeOffre?: TypeOffre
+  idMembre?: Membre
   titreOffre?: string
   descriptions?: string
   conditions?: string
@@ -30,11 +30,11 @@ export class Offre extends BaseModel implements IOffre {
   constructor(data?: Partial<IOffre>) {
     super()
     this.id = data?.id
-    this.idtypeoffreTypeOffres = data?.idtypeoffreTypeOffres
-      ? new TypeOffre(data?.idtypeoffreTypeOffres)
+    this.idTypeOffre = data?.idTypeOffre
+      ? new TypeOffre(data?.idTypeOffre)
       : undefined
-    this.idmembreMembres = data?.idmembreMembres
-      ? new Membre(data?.idmembreMembres)
+    this.idMembre = data?.idMembre
+      ? new Membre(data?.idMembre)
       : undefined
     this.titreOffre = data?.titreOffre
     this.descriptions = data?.descriptions
@@ -71,7 +71,7 @@ export class Offre extends BaseModel implements IOffre {
     },
     
     {
-      key: 'idtypeoffreTypeOffres',
+      key: 'idTypeOffre',
       label: 'Type offre',
       type: 'select',
       searchKey: TypeOffre.getKey(),
@@ -86,7 +86,7 @@ export class Offre extends BaseModel implements IOffre {
     },
     
     {
-      key: 'idmembreMembres',
+      key: 'idMembre',
       label: 'Membre',
       type: 'select',
       searchKey: Membre.getKey(),
@@ -163,9 +163,9 @@ export class Offre extends BaseModel implements IOffre {
 
 export class OffreFormDTO {
   id?: number
-  idtypeoffreTypeOffres?: string
+  idTypeOffre?: string
   
-  idmembreMembres?: string
+  idMembre?: string
   
   titreOffre?: string
   descriptions?: string
@@ -175,9 +175,9 @@ export class OffreFormDTO {
 
   constructor(data?: Partial<OffreFormDTO>) {
     this.id = data?.id
-    this.idtypeoffreTypeOffres = data?.idtypeoffreTypeOffres ?? ""
+    this.idTypeOffre = data?.idTypeOffre ?? ""
     
-    this.idmembreMembres = data?.idmembreMembres ?? ""
+    this.idMembre = data?.idMembre ?? ""
     
     this.titreOffre = data?.titreOffre
     this.descriptions = data?.descriptions
@@ -190,9 +190,9 @@ export class OffreFormDTO {
   static parse(data?: Partial<IOffre> | IOffre | null) {
     const instance = new OffreFormDTO()
     instance.id = data?.id
-    instance.idtypeoffreTypeOffres = data?.idtypeoffreTypeOffres?.getKeyValue()?.toString()
+    instance.idTypeOffre = data?.idTypeOffre?.getKeyValue()?.toString()
     
-    instance.idmembreMembres = data?.idmembreMembres?.getKeyValue()?.toString()
+    instance.idMembre = data?.idMembre?.getKeyValue()?.toString()
     
     instance.titreOffre = data?.titreOffre
     instance.descriptions = data?.descriptions
@@ -223,13 +223,13 @@ export class OffreFormDTO {
       
     })
 
-    if (this.idtypeoffreTypeOffres && this.idtypeoffreTypeOffres.length > 0) {
-      const related = await typeOffreService.getById(Number(this.idtypeoffreTypeOffres));
-      entity.idtypeoffreTypeOffres = related.data as TypeOffre;
+    if (this.idTypeOffre && this.idTypeOffre.length > 0) {
+      const related = await typeOffreService.getById(Number(this.idTypeOffre));
+      entity.idTypeOffre = related.data as TypeOffre;
     }
-    if (this.idmembreMembres && this.idmembreMembres.length > 0) {
-      const related = await membreService.getById(Number(this.idmembreMembres));
-      entity.idmembreMembres = related.data as Membre;
+    if (this.idMembre && this.idMembre.length > 0) {
+      const related = await membreService.getById(Number(this.idMembre));
+      entity.idMembre = related.data as Membre;
     }
     return entity
   }

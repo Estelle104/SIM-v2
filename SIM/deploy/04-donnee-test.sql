@@ -55,30 +55,29 @@ INSERT INTO activites_membres (id_membre, id_activite) VALUES
 (8, 9)
 ON CONFLICT (id_membre, id_activite) DO NOTHING;
 
--- Sujet
+-- Sujet (6 categories officielles)
 INSERT INTO sujets (
-    libele, description, nom, prenom, fonction,
-    telephone, email, whatsapp, adresse
+    libele, description, fonction
 ) VALUES
-('Partenariat informatique', 'Contact responsable des partenariats.', 'Rakoto', 'Jean', 'Directeur Général', '+261 34 11 111 11', 'jean@technomada.mg', '+261 34 11 111 11', 'Antananarivo'),
-('Solutions numériques', 'Responsable des projets numériques.', 'Rabe', 'Marie', 'Responsable Commerciale', '+261 32 22 222 22', 'marie@digital.mg', '+261 32 22 222 22', 'Antananarivo'),
-('Approvisionnement agricole', 'Responsable des ventes agricoles.', 'Randria', 'Paul', 'Directeur Commercial', '+261 33 33 333 33', 'paul@agriplus.mg', '+261 33 33 333 33', 'Antsirabe'),
-('Projet immobilier', 'Responsable des projets de construction.', 'Andria', 'Luc', 'Chef de Projet', '+261 34 44 444 44', 'luc@bati.mg', '+261 34 44 444 44', 'Antananarivo'),
-('Distribution commerciale', 'Responsable de la distribution.', 'Rasoanaivo', 'Julie', 'Directrice Commerciale', '+261 32 55 555 55', 'julie@commerce.mg', '+261 32 55 555 55', 'Antananarivo'),
-('Transport logistique', 'Responsable logistique.', 'Rakotoarisoa', 'Michel', 'Responsable Logistique', '+261 33 66 666 66', 'michel@transmada.mg', '+261 33 66 666 66', 'Toamasina'),
-('Services financiers', 'Responsable des services financiers.', 'Ravelo', 'Sarah', 'Directrice Financière', '+261 34 77 777 77', 'sarah@finance.mg', '+261 34 77 777 77', 'Antananarivo'),
-('Communication digitale', 'Responsable marketing.', 'Ramanana', 'David', 'Responsable Marketing', '+261 32 88 888 88', 'david@media.mg', '+261 32 88 888 88', 'Antananarivo');
+('Formation', 'Formations professionnelles, renforcement de capacites et ateliers.', 'Responsable Formation'),
+('Transport et logistique', 'Fret, transit, transport de marchandises et chaine logistique.', 'Responsable Transport et Logistique'),
+('Relationnelle', 'Relations publiques, communication, partenariats et reseautage.', 'Responsable Relations & Communication'),
+('Direction', 'Direction generale, strategie et gouvernance d''entreprise.', 'Direction Generale'),
+('Divers', 'Demandes transverses, administration, finance et autres sujets.', 'Responsable Administratif'),
+('Offre', 'Offres commerciales, prestations, produits et opportunites B2B.', 'Responsable Commercial / Offres');
 
-INSERT INTO sujets_membres (id_membre, id_sujet) VALUES
-(1, 1),
-(2, 2),
-(3, 3),
-(4, 4),
-(5, 5),
-(6, 6),
-(7, 7),
-(8, 8)
-ON CONFLICT (id_membre, id_sujet) DO NOTHING;
+-- Sujets Membres (personnes responsables par membre)
+INSERT INTO sujets_membres (
+    id_membre, id_sujet, nom, prenom, telephone, email, whatsapp, adresse
+) VALUES
+(1, 4, 'Rakoto', 'Jean', '+261 34 11 111 11', 'jean@technomada.mg', '+261 34 11 111 11', 'Antananarivo'),
+(2, 6, 'Rabe', 'Marie', '+261 32 22 222 22', 'marie@digital.mg', '+261 32 22 222 22', 'Antananarivo'),
+(3, 6, 'Randria', 'Paul', '+261 33 33 333 33', 'paul@agriplus.mg', '+261 33 33 333 33', 'Antsirabe'),
+(4, 4, 'Andria', 'Luc', '+261 34 44 444 44', 'luc@bati.mg', '+261 34 44 444 44', 'Antananarivo'),
+(5, 6, 'Rasoanaivo', 'Julie', '+261 32 55 555 55', 'julie@commerce.mg', '+261 32 55 555 55', 'Antananarivo'),
+(6, 2, 'Rakotoarisoa', 'Michel', '+261 33 66 666 66', 'michel@transmada.mg', '+261 33 66 666 66', 'Toamasina'),
+(7, 5, 'Ravelo', 'Sarah', '+261 34 77 777 77', 'sarah@finance.mg', '+261 34 77 777 77', 'Antananarivo'),
+(8, 3, 'Ramanana', 'David', '+261 32 88 888 88', 'david@media.mg', '+261 32 88 888 88', 'Antananarivo');
 
 
 INSERT INTO statut_offres (libele) VALUES

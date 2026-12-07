@@ -12,10 +12,10 @@
             </div>
           </div>
           <div>
-            <label for="membreIdsecteurSecteurs" class="block text-sm font-medium mb-1">Secteur</label>
-            <div id="membreIdsecteurSecteurs" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="membreIdSecteur" class="block text-sm font-medium mb-1">Secteur</label>
+            <div id="membreIdSecteur" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ membre.idsecteurSecteurs?.getKeyValue() ?? '' }}</span>
+              <span>{{ membre.idSecteur?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

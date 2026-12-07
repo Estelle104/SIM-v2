@@ -6,14 +6,14 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idrendezvous rendez vous FK -->
           <GenesisSelectSearchCriteria
-            v-if="idrendezvousRendezVousSearchField?.multicriteriaSelect"
+            v-if="idRendezVousSearchField?.multicriteriaSelect"
             label="Idrendezvous rendez vous"
-            key="choixHoraireDemandeurIdrendezvousRendezVous"
-            :search-function="idrendezvousRendezVousSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idrendezvousRendezVousSearchField?.multicriteriaSelect.filters"
-            :default-value="idrendezvousRendezVousDefaultValue"
-            :violation="violations ? violations['idrendezvousRendezVous'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idrendezvousRendezVous = String(selectedValue))"
+            key="choixHoraireDemandeurIdRendezVous"
+            :search-function="idRendezVousSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idRendezVousSearchField?.multicriteriaSelect.filters"
+            :default-value="idRendezVousDefaultValue"
+            :violation="violations ? violations['idRendezVous'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idRendezVous = String(selectedValue))"
           />
           
           <!-- Date choix -->
@@ -61,9 +61,9 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<ChoixHoraireDemandeurFormDTO>>({ ...ChoixHoraireDemandeurFormDTO.parse(props.choixHoraireDemandeur) })
 
-const idrendezvousRendezVousSearchField = ChoixHoraireDemandeur.getSearchFieldByKey('idrendezvousRendezVous')
-const idrendezvousRendezVousDefaultValue = props.choixHoraireDemandeur
-? (props.choixHoraireDemandeur?.idrendezvousRendezVous?.getKeyValue?.() ?? undefined)
+const idRendezVousSearchField = ChoixHoraireDemandeur.getSearchFieldByKey('idRendezVous')
+const idRendezVousDefaultValue = props.choixHoraireDemandeur
+? (props.choixHoraireDemandeur?.idRendezVous?.getKeyValue?.() ?? undefined)
 : undefined
 
 

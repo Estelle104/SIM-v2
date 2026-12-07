@@ -25,24 +25,24 @@ public class SujetsMembreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idmembreMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idMembre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdmembreMembres()!=null){
+            if(object.getIdMembre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idmembreMembres"), object.getIdmembreMembres()
+                        root.get("idMembre"), object.getIdMembre()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idsujetSujets | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idSujet | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdsujetSujets()!=null){
+            if(object.getIdSujet()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idsujetSujets"), object.getIdsujetSujets()
+                        root.get("idSujet"), object.getIdSujet()
                     )
                 );
             }

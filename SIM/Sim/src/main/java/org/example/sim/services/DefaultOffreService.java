@@ -117,13 +117,13 @@ public Offre createFullOffre(Offre offre, List<CiblesOffre> ciblesOffres, List<H
     offre = offreRepository.save(offre);
     
     for (CiblesOffre ciblesOffre : ciblesOffres) {
-      ciblesOffre.setIdoffreOffres(offre);
+      ciblesOffre.setIdOffre(offre);
       ciblesOffre.setId(null);
     }
     
     ciblesOffreRepository.saveAll(ciblesOffres);
     for (HistoOffre histoOffre : histoOffres) {
-      histoOffre.setIdoffreOffres(offre);
+      histoOffre.setIdOffre(offre);
       histoOffre.setId(null);
     }
     
@@ -148,7 +148,7 @@ public Offre updateFullOffre(Integer id, Offre offre, List<CiblesOffre> ciblesOf
     offre.setId(id);
     offre = offreRepository.save(offre);
 
-    List<CiblesOffre> existingCiblesOffres = ciblesOffreRepository.findByIdoffreOffres(offre);
+    List<CiblesOffre> existingCiblesOffres = ciblesOffreRepository.findByIdOffre(offre);
 
     List<CiblesOffre> ciblesOffresToDelete = existingCiblesOffres.stream()
       .filter(existing -> ciblesOffres.stream()
@@ -159,7 +159,7 @@ public Offre updateFullOffre(Integer id, Offre offre, List<CiblesOffre> ciblesOf
     }
 
     for (CiblesOffre ciblesOffre : ciblesOffres) {
-      ciblesOffre.setIdoffreOffres(offre);
+      ciblesOffre.setIdOffre(offre);
       
       if (ciblesOffre.getId() != null && 
           existingCiblesOffres.stream()
@@ -170,7 +170,7 @@ public Offre updateFullOffre(Integer id, Offre offre, List<CiblesOffre> ciblesOf
           ciblesOffreRepository.save(ciblesOffre);
       }
     }
-    List<HistoOffre> existingHistoOffres = histoOffreRepository.findByIdoffreOffres(offre);
+    List<HistoOffre> existingHistoOffres = histoOffreRepository.findByIdOffre(offre);
 
     List<HistoOffre> histoOffresToDelete = existingHistoOffres.stream()
       .filter(existing -> histoOffres.stream()
@@ -181,7 +181,7 @@ public Offre updateFullOffre(Integer id, Offre offre, List<CiblesOffre> ciblesOf
     }
 
     for (HistoOffre histoOffre : histoOffres) {
-      histoOffre.setIdoffreOffres(offre);
+      histoOffre.setIdOffre(offre);
       
       if (histoOffre.getId() != null && 
           existingHistoOffres.stream()
@@ -210,12 +210,12 @@ public Offre updateFullOffre(Integer id, Offre offre, List<CiblesOffre> ciblesOf
   .orElseThrow(() -> new ResourceNotFoundException(
   "Offre not found with id: " + id));
         
-        List<CiblesOffre> ciblesOffresToDelete = ciblesOffreRepository.findByIdoffreOffres(offre);
+        List<CiblesOffre> ciblesOffresToDelete = ciblesOffreRepository.findByIdOffre(offre);
         
         if (!ciblesOffresToDelete.isEmpty()) {
             ciblesOffreRepository.deleteAll(ciblesOffresToDelete);
         }
-        List<HistoOffre> histoOffresToDelete = histoOffreRepository.findByIdoffreOffres(offre);
+        List<HistoOffre> histoOffresToDelete = histoOffreRepository.findByIdOffre(offre);
         
         if (!histoOffresToDelete.isEmpty()) {
             histoOffreRepository.deleteAll(histoOffresToDelete);

@@ -11,7 +11,7 @@ import org.example.sim.models.Membre;
 
 public interface OffreRepository extends JpaRepository<Offre, Integer>, JpaSpecificationExecutor<Offre> {
 
-List<Offre> findByIdmembreMembres(Membre idmembreMembres);
+List<Offre> findByIdMembre(Membre idMembre);
 
 
 

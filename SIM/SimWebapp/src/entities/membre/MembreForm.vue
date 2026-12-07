@@ -6,14 +6,14 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idsecteur secteurs FK -->
           <GenesisSelectSearchCriteria
-            v-if="idsecteurSecteursSearchField?.multicriteriaSelect"
+            v-if="idSecteurSearchField?.multicriteriaSelect"
             label="Idsecteur secteurs"
-            key="membreIdsecteurSecteurs"
-            :search-function="idsecteurSecteursSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idsecteurSecteursSearchField?.multicriteriaSelect.filters"
-            :default-value="idsecteurSecteursDefaultValue"
-            :violation="membreViolations ? membreViolations['idsecteurSecteurs'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idsecteurSecteurs = String(selectedValue))"
+            key="membreIdSecteur"
+            :search-function="idSecteurSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idSecteurSearchField?.multicriteriaSelect.filters"
+            :default-value="idSecteurDefaultValue"
+            :violation="membreViolations ? membreViolations['idSecteur'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idSecteur = String(selectedValue))"
           />
           
           <!-- Intitule -->
@@ -176,9 +176,9 @@ const sujetsMembreViolations = computed(() => props.violations ? props.violation
 
 const formModel = ref<Partial<MembreFormDTO>>({ ...MembreFormDTO.parse(props.membre) })
 
-const idsecteurSecteursSearchField = Membre.getSearchFieldByKey('idsecteurSecteurs')
-const idsecteurSecteursDefaultValue = props.membre
-? (props.membre?.idsecteurSecteurs?.getKeyValue?.() ?? undefined)
+const idSecteurSearchField = Membre.getSearchFieldByKey('idSecteur')
+const idSecteurDefaultValue = props.membre
+? (props.membre?.idSecteur?.getKeyValue?.() ?? undefined)
 : undefined
 
 

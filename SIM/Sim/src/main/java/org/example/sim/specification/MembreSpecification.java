@@ -25,13 +25,13 @@ public class MembreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idsecteurSecteurs | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idSecteur | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdsecteurSecteurs()!=null){
+            if(object.getIdSecteur()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idsecteurSecteurs"), object.getIdsecteurSecteurs()
+                        root.get("idSecteur"), object.getIdSecteur()
                     )
                 );
             }

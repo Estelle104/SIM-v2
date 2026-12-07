@@ -495,7 +495,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   ActivitesMembreSearch object = new ActivitesMembreSearch();
-  object.setIdmembreMembres(membre);
+  object.setIdMembre(membre);
   
   Page<ActivitesMembre> activitesMembresData = activitesmembreService.getAllActivitesMembre(pageable, object);
   
@@ -565,7 +565,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   CiblesOffreSearch object = new CiblesOffreSearch();
-  object.setIdmembreMembres(membre);
+  object.setIdMembre(membre);
   
   Page<CiblesOffre> ciblesOffresData = ciblesoffreService.getAllCiblesOffre(pageable, object);
   
@@ -635,7 +635,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   OffreSearch object = new OffreSearch();
-  object.setIdmembreMembres(membre);
+  object.setIdMembre(membre);
   
   Page<Offre> offresData = offreService.getAllOffre(pageable, object);
   
@@ -705,7 +705,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   RendezVouSearch object = new RendezVouSearch();
-  object.setIddemandeurMembres(membre);
+  object.setIdDemandeur(membre);
   
   Page<RendezVou> rendezVousData = rendezvouService.getAllRendezVou(pageable, object);
   
@@ -775,7 +775,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   SujetsMembreSearch object = new SujetsMembreSearch();
-  object.setIdmembreMembres(membre);
+  object.setIdMembre(membre);
   
   Page<SujetsMembre> sujetsMembresData = sujetsmembreService.getAllSujetsMembre(pageable, object);
   

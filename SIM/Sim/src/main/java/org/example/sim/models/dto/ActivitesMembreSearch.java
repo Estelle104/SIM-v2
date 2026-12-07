@@ -1,5 +1,6 @@
 package org.example.sim.models.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.sim.models.Membre;
@@ -13,9 +14,11 @@ public class ActivitesMembreSearch {
 
 	private Integer id;
 
-	private Membre idmembreMembres;
+	@JsonAlias("idmembreMembres")
+	private Membre idMembre;
 	
-	private Activite idactiviteActivites;
+	@JsonAlias("idactiviteActivites")
+	private Activite idActivite;
 	
 	
 }

@@ -8,23 +8,23 @@ import * as activiteService from '@/services/ActiviteService'
 
 export interface IActivitesMembre {
   id?: number
-  idmembreMembres?: Membre
-  idactiviteActivites?: Activite
+  idMembre?: Membre
+  idActivite?: Activite
 }
 
 export class ActivitesMembre extends BaseModel implements IActivitesMembre {
   id?: number
-  idmembreMembres?: Membre
-  idactiviteActivites?: Activite
+  idMembre?: Membre
+  idActivite?: Activite
 
   constructor(data?: Partial<IActivitesMembre>) {
     super()
     this.id = data?.id
-    this.idmembreMembres = data?.idmembreMembres
-      ? new Membre(data?.idmembreMembres)
+    this.idMembre = data?.idMembre
+      ? new Membre(data?.idMembre)
       : undefined
-    this.idactiviteActivites = data?.idactiviteActivites
-      ? new Activite(data?.idactiviteActivites)
+    this.idActivite = data?.idActivite
+      ? new Activite(data?.idActivite)
       : undefined
   }
 
@@ -54,7 +54,7 @@ export class ActivitesMembre extends BaseModel implements IActivitesMembre {
     },
     
     {
-      key: 'idmembreMembres',
+      key: 'idMembre',
       label: 'Membre',
       type: 'select',
       searchKey: Membre.getKey(),
@@ -69,7 +69,7 @@ export class ActivitesMembre extends BaseModel implements IActivitesMembre {
     },
     
     {
-      key: 'idactiviteActivites',
+      key: 'idActivite',
       label: 'Activite',
       type: 'select',
       searchKey: Activite.getKey(),
@@ -89,25 +89,25 @@ export class ActivitesMembre extends BaseModel implements IActivitesMembre {
 
 export class ActivitesMembreFormDTO {
   id?: number
-  idmembreMembres?: string
+  idMembre?: string
   
-  idactiviteActivites?: string
+  idActivite?: string
   
 
   constructor(data?: Partial<ActivitesMembreFormDTO>) {
     this.id = data?.id
-    this.idmembreMembres = data?.idmembreMembres ?? ""
+    this.idMembre = data?.idMembre ?? ""
     
-    this.idactiviteActivites = data?.idactiviteActivites ?? ""
+    this.idActivite = data?.idActivite ?? ""
     
   }
 
   static parse(data?: Partial<IActivitesMembre> | IActivitesMembre | null) {
     const instance = new ActivitesMembreFormDTO()
     instance.id = data?.id
-    instance.idmembreMembres = data?.idmembreMembres?.getKeyValue()?.toString()
+    instance.idMembre = data?.idMembre?.getKeyValue()?.toString()
     
-    instance.idactiviteActivites = data?.idactiviteActivites?.getKeyValue()?.toString()
+    instance.idActivite = data?.idActivite?.getKeyValue()?.toString()
     
     return instance
   }
@@ -123,13 +123,13 @@ export class ActivitesMembreFormDTO {
       
     })
 
-    if (this.idmembreMembres && this.idmembreMembres.length > 0) {
-      const related = await membreService.getById(Number(this.idmembreMembres));
-      entity.idmembreMembres = related.data as Membre;
+    if (this.idMembre && this.idMembre.length > 0) {
+      const related = await membreService.getById(Number(this.idMembre));
+      entity.idMembre = related.data as Membre;
     }
-    if (this.idactiviteActivites && this.idactiviteActivites.length > 0) {
-      const related = await activiteService.getById(Number(this.idactiviteActivites));
-      entity.idactiviteActivites = related.data as Activite;
+    if (this.idActivite && this.idActivite.length > 0) {
+      const related = await activiteService.getById(Number(this.idActivite));
+      entity.idActivite = related.data as Activite;
     }
     return entity
   }

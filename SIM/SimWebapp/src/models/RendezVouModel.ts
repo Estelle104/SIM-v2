@@ -8,27 +8,27 @@ import * as sujetsMembreService from '@/services/SujetsMembreService'
 
 export interface IRendezVou {
   id?: number
-  iddemandeurMembres?: Membre
-  idreceveurSujetsMembres?: SujetsMembre
+  idDemandeur?: Membre
+  idReceveur?: SujetsMembre
   contexte?: string
   dateRdv?: Date
 }
 
 export class RendezVou extends BaseModel implements IRendezVou {
   id?: number
-  iddemandeurMembres?: Membre
-  idreceveurSujetsMembres?: SujetsMembre
+  idDemandeur?: Membre
+  idReceveur?: SujetsMembre
   contexte?: string
   dateRdv?: Date
 
   constructor(data?: Partial<IRendezVou>) {
     super()
     this.id = data?.id
-    this.iddemandeurMembres = data?.iddemandeurMembres
-      ? new Membre(data?.iddemandeurMembres)
+    this.idDemandeur = data?.idDemandeur
+      ? new Membre(data?.idDemandeur)
       : undefined
-    this.idreceveurSujetsMembres = data?.idreceveurSujetsMembres
-      ? new SujetsMembre(data?.idreceveurSujetsMembres)
+    this.idReceveur = data?.idReceveur
+      ? new SujetsMembre(data?.idReceveur)
       : undefined
     this.contexte = data?.contexte
     this.dateRdv = data?.dateRdv
@@ -62,7 +62,7 @@ export class RendezVou extends BaseModel implements IRendezVou {
     },
     
     {
-      key: 'iddemandeurMembres',
+      key: 'idDemandeur',
       label: 'Membre',
       type: 'select',
       searchKey: Membre.getKey(),
@@ -77,7 +77,7 @@ export class RendezVou extends BaseModel implements IRendezVou {
     },
     
     {
-      key: 'idreceveurSujetsMembres',
+      key: 'idReceveur',
       label: 'Sujets membre',
       type: 'select',
       searchKey: SujetsMembre.getKey(),
@@ -113,18 +113,18 @@ export class RendezVou extends BaseModel implements IRendezVou {
 
 export class RendezVouFormDTO {
   id?: number
-  iddemandeurMembres?: string
+  idDemandeur?: string
   
-  idreceveurSujetsMembres?: string
+  idReceveur?: string
   
   contexte?: string
   dateRdv?: Date
 
   constructor(data?: Partial<RendezVouFormDTO>) {
     this.id = data?.id
-    this.iddemandeurMembres = data?.iddemandeurMembres ?? ""
+    this.idDemandeur = data?.idDemandeur ?? ""
     
-    this.idreceveurSujetsMembres = data?.idreceveurSujetsMembres ?? ""
+    this.idReceveur = data?.idReceveur ?? ""
     
     this.contexte = data?.contexte
     this.dateRdv = data?.dateRdv
@@ -133,9 +133,9 @@ export class RendezVouFormDTO {
   static parse(data?: Partial<IRendezVou> | IRendezVou | null) {
     const instance = new RendezVouFormDTO()
     instance.id = data?.id
-    instance.iddemandeurMembres = data?.iddemandeurMembres?.getKeyValue()?.toString()
+    instance.idDemandeur = data?.idDemandeur?.getKeyValue()?.toString()
     
-    instance.idreceveurSujetsMembres = data?.idreceveurSujetsMembres?.getKeyValue()?.toString()
+    instance.idReceveur = data?.idReceveur?.getKeyValue()?.toString()
     
     instance.contexte = data?.contexte
     instance.dateRdv = data?.dateRdv
@@ -157,13 +157,13 @@ export class RendezVouFormDTO {
       
     })
 
-    if (this.iddemandeurMembres && this.iddemandeurMembres.length > 0) {
-      const related = await membreService.getById(Number(this.iddemandeurMembres));
-      entity.iddemandeurMembres = related.data as Membre;
+    if (this.idDemandeur && this.idDemandeur.length > 0) {
+      const related = await membreService.getById(Number(this.idDemandeur));
+      entity.idDemandeur = related.data as Membre;
     }
-    if (this.idreceveurSujetsMembres && this.idreceveurSujetsMembres.length > 0) {
-      const related = await sujetsMembreService.getById(Number(this.idreceveurSujetsMembres));
-      entity.idreceveurSujetsMembres = related.data as SujetsMembre;
+    if (this.idReceveur && this.idReceveur.length > 0) {
+      const related = await sujetsMembreService.getById(Number(this.idReceveur));
+      entity.idReceveur = related.data as SujetsMembre;
     }
     return entity
   }

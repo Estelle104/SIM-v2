@@ -25,24 +25,24 @@ public class RendezVouSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=iddemandeurMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idDemandeur | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIddemandeurMembres()!=null){
+            if(object.getIdDemandeur()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("iddemandeurMembres"), object.getIddemandeurMembres()
+                        root.get("idDemandeur"), object.getIdDemandeur()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idreceveurSujetsMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idReceveur | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdreceveurSujetsMembres()!=null){
+            if(object.getIdReceveur()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idreceveurSujetsMembres"), object.getIdreceveurSujetsMembres()
+                        root.get("idReceveur"), object.getIdReceveur()
                     )
                 );
             }

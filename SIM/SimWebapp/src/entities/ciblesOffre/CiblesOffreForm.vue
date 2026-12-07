@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idoffre offres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idoffreOffresSearchField?.multicriteriaSelect"
+            v-if="idOffreSearchField?.multicriteriaSelect"
             label="Idoffre offres"
-            key="ciblesOffreIdoffreOffres"
-            :search-function="idoffreOffresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idoffreOffresSearchField?.multicriteriaSelect.filters"
-            :default-value="idoffreOffresDefaultValue"
-            :violation="violations ? violations['idoffreOffres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idoffreOffres = String(selectedValue))"
+            key="ciblesOffreIdOffre"
+            :search-function="idOffreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idOffreSearchField?.multicriteriaSelect.filters"
+            :default-value="idOffreDefaultValue"
+            :violation="violations ? violations['idOffre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idOffre = String(selectedValue))"
           />
           
           <!-- Idmembre membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idmembreMembresSearchField?.multicriteriaSelect"
+            v-if="idMembreSearchField?.multicriteriaSelect"
             label="Idmembre membres"
-            key="ciblesOffreIdmembreMembres"
-            :search-function="idmembreMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idmembreMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="idmembreMembresDefaultValue"
-            :violation="violations ? violations['idmembreMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idmembreMembres = String(selectedValue))"
+            key="ciblesOffreIdMembre"
+            :search-function="idMembreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idMembreSearchField?.multicriteriaSelect.filters"
+            :default-value="idMembreDefaultValue"
+            :violation="violations ? violations['idMembre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idMembre = String(selectedValue))"
           />
           
           <!-- Date envoi -->
@@ -73,13 +73,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<CiblesOffreFormDTO>>({ ...CiblesOffreFormDTO.parse(props.ciblesOffre) })
 
-const idoffreOffresSearchField = CiblesOffre.getSearchFieldByKey('idoffreOffres')
-const idoffreOffresDefaultValue = props.ciblesOffre
-? (props.ciblesOffre?.idoffreOffres?.getKeyValue?.() ?? undefined)
+const idOffreSearchField = CiblesOffre.getSearchFieldByKey('idOffre')
+const idOffreDefaultValue = props.ciblesOffre
+? (props.ciblesOffre?.idOffre?.getKeyValue?.() ?? undefined)
 : undefined
-const idmembreMembresSearchField = CiblesOffre.getSearchFieldByKey('idmembreMembres')
-const idmembreMembresDefaultValue = props.ciblesOffre
-? (props.ciblesOffre?.idmembreMembres?.getKeyValue?.() ?? undefined)
+const idMembreSearchField = CiblesOffre.getSearchFieldByKey('idMembre')
+const idMembreDefaultValue = props.ciblesOffre
+? (props.ciblesOffre?.idMembre?.getKeyValue?.() ?? undefined)
 : undefined
 
 

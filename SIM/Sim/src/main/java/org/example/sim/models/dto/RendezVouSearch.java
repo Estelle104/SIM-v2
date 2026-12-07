@@ -1,5 +1,6 @@
 package org.example.sim.models.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.sim.models.Membre;
@@ -13,9 +14,11 @@ public class RendezVouSearch {
 
 	private Integer id;
 
-	private Membre iddemandeurMembres;
+	@JsonAlias("iddemandeurMembres")
+	private Membre idDemandeur;
 	
-	private SujetsMembre idreceveurSujetsMembres;
+	@JsonAlias("idreceveurSujetsMembres")
+	private SujetsMembre idReceveur;
 	
 	private String contexte;
 	private java.time.LocalDateTime dateRdv;

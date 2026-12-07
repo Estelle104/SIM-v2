@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idmembre membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idmembreMembresSearchField?.multicriteriaSelect"
+            v-if="idMembreSearchField?.multicriteriaSelect"
             label="Idmembre membres"
-            key="activitesMembreIdmembreMembres"
-            :search-function="idmembreMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idmembreMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="idmembreMembresDefaultValue"
-            :violation="violations ? violations['idmembreMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idmembreMembres = String(selectedValue))"
+            key="activitesMembreIdMembre"
+            :search-function="idMembreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idMembreSearchField?.multicriteriaSelect.filters"
+            :default-value="idMembreDefaultValue"
+            :violation="violations ? violations['idMembre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idMembre = String(selectedValue))"
           />
           
           <!-- Idactivite activites FK -->
           <GenesisSelectSearchCriteria
-            v-if="idactiviteActivitesSearchField?.multicriteriaSelect"
+            v-if="idActiviteSearchField?.multicriteriaSelect"
             label="Idactivite activites"
-            key="activitesMembreIdactiviteActivites"
-            :search-function="idactiviteActivitesSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idactiviteActivitesSearchField?.multicriteriaSelect.filters"
-            :default-value="idactiviteActivitesDefaultValue"
-            :violation="violations ? violations['idactiviteActivites'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idactiviteActivites = String(selectedValue))"
+            key="activitesMembreIdActivite"
+            :search-function="idActiviteSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idActiviteSearchField?.multicriteriaSelect.filters"
+            :default-value="idActiviteDefaultValue"
+            :violation="violations ? violations['idActivite'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idActivite = String(selectedValue))"
           />
           
         </div>
@@ -63,13 +63,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<ActivitesMembreFormDTO>>({ ...ActivitesMembreFormDTO.parse(props.activitesMembre) })
 
-const idmembreMembresSearchField = ActivitesMembre.getSearchFieldByKey('idmembreMembres')
-const idmembreMembresDefaultValue = props.activitesMembre
-? (props.activitesMembre?.idmembreMembres?.getKeyValue?.() ?? undefined)
+const idMembreSearchField = ActivitesMembre.getSearchFieldByKey('idMembre')
+const idMembreDefaultValue = props.activitesMembre
+? (props.activitesMembre?.idMembre?.getKeyValue?.() ?? undefined)
 : undefined
-const idactiviteActivitesSearchField = ActivitesMembre.getSearchFieldByKey('idactiviteActivites')
-const idactiviteActivitesDefaultValue = props.activitesMembre
-? (props.activitesMembre?.idactiviteActivites?.getKeyValue?.() ?? undefined)
+const idActiviteSearchField = ActivitesMembre.getSearchFieldByKey('idActivite')
+const idActiviteDefaultValue = props.activitesMembre
+? (props.activitesMembre?.idActivite?.getKeyValue?.() ?? undefined)
 : undefined
 
 

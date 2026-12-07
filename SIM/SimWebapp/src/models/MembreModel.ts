@@ -6,7 +6,7 @@ import * as secteurService from '@/services/SecteurService'
 
 export interface IMembre {
   id?: number
-  idsecteurSecteurs?: Secteur
+  idSecteur?: Secteur
   intitule?: string
   logo?: string
   telephone?: string
@@ -17,7 +17,7 @@ export interface IMembre {
 
 export class Membre extends BaseModel implements IMembre {
   id?: number
-  idsecteurSecteurs?: Secteur
+  idSecteur?: Secteur
   intitule?: string
   logo?: string
   telephone?: string
@@ -28,8 +28,8 @@ export class Membre extends BaseModel implements IMembre {
   constructor(data?: Partial<IMembre>) {
     super()
     this.id = data?.id
-    this.idsecteurSecteurs = data?.idsecteurSecteurs
-      ? new Secteur(data?.idsecteurSecteurs)
+    this.idSecteur = data?.idSecteur
+      ? new Secteur(data?.idSecteur)
       : undefined
     this.intitule = data?.intitule
     this.logo = data?.logo
@@ -67,7 +67,7 @@ export class Membre extends BaseModel implements IMembre {
     },
     
     {
-      key: 'idsecteurSecteurs',
+      key: 'idSecteur',
       label: 'Secteur',
       type: 'select',
       searchKey: Secteur.getKey(),
@@ -135,7 +135,7 @@ export class Membre extends BaseModel implements IMembre {
 
 export class MembreFormDTO {
   id?: number
-  idsecteurSecteurs?: string
+  idSecteur?: string
   
   intitule?: string
   logo?: string
@@ -146,7 +146,7 @@ export class MembreFormDTO {
 
   constructor(data?: Partial<MembreFormDTO>) {
     this.id = data?.id
-    this.idsecteurSecteurs = data?.idsecteurSecteurs ?? ""
+    this.idSecteur = data?.idSecteur ?? ""
     
     this.intitule = data?.intitule
     this.logo = data?.logo
@@ -159,7 +159,7 @@ export class MembreFormDTO {
   static parse(data?: Partial<IMembre> | IMembre | null) {
     const instance = new MembreFormDTO()
     instance.id = data?.id
-    instance.idsecteurSecteurs = data?.idsecteurSecteurs?.getKeyValue()?.toString()
+    instance.idSecteur = data?.idSecteur?.getKeyValue()?.toString()
     
     instance.intitule = data?.intitule
     instance.logo = data?.logo
@@ -193,9 +193,9 @@ export class MembreFormDTO {
       
     })
 
-    if (this.idsecteurSecteurs && this.idsecteurSecteurs.length > 0) {
-      const related = await secteurService.getById(Number(this.idsecteurSecteurs));
-      entity.idsecteurSecteurs = related.data as Secteur;
+    if (this.idSecteur && this.idSecteur.length > 0) {
+      const related = await secteurService.getById(Number(this.idSecteur));
+      entity.idSecteur = related.data as Secteur;
     }
     return entity
   }

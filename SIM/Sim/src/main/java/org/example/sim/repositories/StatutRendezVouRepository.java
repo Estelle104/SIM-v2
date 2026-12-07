@@ -11,7 +11,7 @@ import org.example.sim.models.Statut;
 
 public interface StatutRendezVouRepository extends JpaRepository<StatutRendezVou, Integer>, JpaSpecificationExecutor<StatutRendezVou> {
 
-List<StatutRendezVou> findByIdstatutStatut(Statut idstatutStatut);
+List<StatutRendezVou> findByIdStatut(Statut idStatut);
 
 
 

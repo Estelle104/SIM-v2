@@ -2,7 +2,7 @@ export class RegisterDTO{
   username?: string
   email?:string
   password?:string
-  roleidRoleEntity: {
+  idRoleEntity: {
     id?:string
   }
 
@@ -10,7 +10,7 @@ export class RegisterDTO{
     this.username = name
     this.email = email
     this.password = password
-    this.roleidRoleEntity = {
+    this.idRoleEntity = {
       id: roleId
     }
   }

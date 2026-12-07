@@ -1,5 +1,6 @@
 package org.example.sim.models;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
@@ -17,11 +18,13 @@ public class HistoOffre  {
 	@ManyToOne
 	@JoinColumn(name="id_offre")
 	@NotNull(message = "IdOffre cannot be null")
-	private Offre idoffreOffres;
+	@JsonAlias("idoffreOffres")
+	private Offre idOffre;
 	@ManyToOne
 	@JoinColumn(name="id_statut_offre")
 	@NotNull(message = "IdStatutOffre cannot be null")
-	private StatutOffre idstatutoffreStatutOffres;
+	@JsonAlias("idstatutoffreStatutOffres")
+	private StatutOffre idStatutOffre;
 	@Column(name="date", unique = false, nullable = false)
 	@NotNull(message = "Date cannot be null")
 	private java.time.LocalDateTime date;

@@ -25,24 +25,24 @@ public class CiblesOffreSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idoffreOffres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idOffre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdoffreOffres()!=null){
+            if(object.getIdOffre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idoffreOffres"), object.getIdoffreOffres()
+                        root.get("idOffre"), object.getIdOffre()
                     )
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idmembreMembres | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idMembre | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdmembreMembres()!=null){
+            if(object.getIdMembre()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idmembreMembres"), object.getIdmembreMembres()
+                        root.get("idMembre"), object.getIdMembre()
                     )
                 );
             }

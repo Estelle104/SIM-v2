@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="ciblesOffreIdoffreOffres" class="block text-sm font-medium mb-1">Offre</label>
-            <div id="ciblesOffreIdoffreOffres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="ciblesOffreIdOffre" class="block text-sm font-medium mb-1">Offre</label>
+            <div id="ciblesOffreIdOffre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ ciblesOffre.idoffreOffres?.getKeyValue() ?? '' }}</span>
+              <span>{{ ciblesOffre.idOffre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="ciblesOffreIdmembreMembres" class="block text-sm font-medium mb-1">Membre</label>
-            <div id="ciblesOffreIdmembreMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="ciblesOffreIdMembre" class="block text-sm font-medium mb-1">Membre</label>
+            <div id="ciblesOffreIdMembre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ ciblesOffre.idmembreMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ ciblesOffre.idMembre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

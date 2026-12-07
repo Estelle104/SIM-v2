@@ -28,7 +28,7 @@
             <EntityTable
               :entity-model="activitesMembreEntity"
               :entity-search-fields="activitesMembreSearchFields"
-              :default-active-filters="['idmembreMembres']"
+              :default-active-filters="['idMembre']"
               :searchFn="getActivitesMembresData"
               :getPaginationData="activitesMembreGetPaginationData"
               :listComponent="ActivitesMembreList"
@@ -50,7 +50,7 @@
             <EntityTable
               :entity-model="ciblesOffreEntity"
               :entity-search-fields="ciblesOffreSearchFields"
-              :default-active-filters="['idmembreMembres']"
+              :default-active-filters="['idMembre']"
               :searchFn="getCiblesOffresData"
               :getPaginationData="ciblesOffreGetPaginationData"
               :listComponent="CiblesOffreList"
@@ -72,7 +72,7 @@
             <EntityTable
               :entity-model="offreEntity"
               :entity-search-fields="offreSearchFields"
-              :default-active-filters="['idmembreMembres']"
+              :default-active-filters="['idMembre']"
               :searchFn="getOffresData"
               :getPaginationData="offreGetPaginationData"
               :listComponent="OffreList"
@@ -94,7 +94,7 @@
             <EntityTable
               :entity-model="rendezVouEntity"
               :entity-search-fields="rendezVouSearchFields"
-              :default-active-filters="['iddemandeurMembres']"
+              :default-active-filters="['idDemandeur']"
               :searchFn="getRendezVousData"
               :getPaginationData="rendezVouGetPaginationData"
               :listComponent="RendezVouList"
@@ -116,7 +116,7 @@
             <EntityTable
               :entity-model="sujetsMembreEntity"
               :entity-search-fields="sujetsMembreSearchFields"
-              :default-active-filters="['idmembreMembres']"
+              :default-active-filters="['idMembre']"
               :searchFn="getSujetsMembresData"
               :getPaginationData="sujetsMembreGetPaginationData"
               :listComponent="SujetsMembreList"
@@ -183,7 +183,7 @@ const getActivitesMembresData = async (
   return await getAllActivitesMembresByMembreId(pathId, unpagined, pagination, sortFields)
 }
 const activitesMembreSearchFields = ref<EntitySearchField[]>(ActivitesMembre.getAllSearchFieldsMetadata())
-const activitesMembreEntity = ref<Record<string, unknown>>({ idmembreMembres: pathId })
+const activitesMembreEntity = ref<Record<string, unknown>>({ idMembre: pathId })
 const {
   ciblesOffres,
   getAllCiblesOffresByMembreId,
@@ -199,7 +199,7 @@ const getCiblesOffresData = async (
   return await getAllCiblesOffresByMembreId(pathId, unpagined, pagination, sortFields)
 }
 const ciblesOffreSearchFields = ref<EntitySearchField[]>(CiblesOffre.getAllSearchFieldsMetadata())
-const ciblesOffreEntity = ref<Record<string, unknown>>({ idmembreMembres: pathId })
+const ciblesOffreEntity = ref<Record<string, unknown>>({ idMembre: pathId })
 const {
   offres,
   getAllOffresByMembreId,
@@ -215,7 +215,7 @@ const getOffresData = async (
   return await getAllOffresByMembreId(pathId, unpagined, pagination, sortFields)
 }
 const offreSearchFields = ref<EntitySearchField[]>(Offre.getAllSearchFieldsMetadata())
-const offreEntity = ref<Record<string, unknown>>({ idmembreMembres: pathId })
+const offreEntity = ref<Record<string, unknown>>({ idMembre: pathId })
 const {
   rendezVous,
   getAllRendezVousByMembreId,
@@ -231,7 +231,7 @@ const getRendezVousData = async (
   return await getAllRendezVousByMembreId(pathId, unpagined, pagination, sortFields)
 }
 const rendezVouSearchFields = ref<EntitySearchField[]>(RendezVou.getAllSearchFieldsMetadata())
-const rendezVouEntity = ref<Record<string, unknown>>({ iddemandeurMembres: pathId })
+const rendezVouEntity = ref<Record<string, unknown>>({ idDemandeur: pathId })
 const {
   sujetsMembres,
   getAllSujetsMembresByMembreId,
@@ -247,7 +247,7 @@ const getSujetsMembresData = async (
   return await getAllSujetsMembresByMembreId(pathId, unpagined, pagination, sortFields)
 }
 const sujetsMembreSearchFields = ref<EntitySearchField[]>(SujetsMembre.getAllSearchFieldsMetadata())
-const sujetsMembreEntity = ref<Record<string, unknown>>({ idmembreMembres: pathId })
+const sujetsMembreEntity = ref<Record<string, unknown>>({ idMembre: pathId })
 
 onMounted(async () => {
   const result = await getMembreById(pathId)

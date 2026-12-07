@@ -113,7 +113,7 @@ public Sujet createFullSujet(Sujet sujet, List<SujetsMembre> sujetsMembres) {
     sujet = sujetRepository.save(sujet);
     
     for (SujetsMembre sujetsMembre : sujetsMembres) {
-      sujetsMembre.setIdsujetSujets(sujet);
+      sujetsMembre.setIdSujet(sujet);
       sujetsMembre.setId(null);
     }
     
@@ -138,7 +138,7 @@ public Sujet updateFullSujet(Integer id, Sujet sujet, List<SujetsMembre> sujetsM
     sujet.setId(id);
     sujet = sujetRepository.save(sujet);
 
-    List<SujetsMembre> existingSujetsMembres = sujetsMembreRepository.findByIdsujetSujets(sujet);
+    List<SujetsMembre> existingSujetsMembres = sujetsMembreRepository.findByIdSujet(sujet);
 
     List<SujetsMembre> sujetsMembresToDelete = existingSujetsMembres.stream()
       .filter(existing -> sujetsMembres.stream()
@@ -149,7 +149,7 @@ public Sujet updateFullSujet(Integer id, Sujet sujet, List<SujetsMembre> sujetsM
     }
 
     for (SujetsMembre sujetsMembre : sujetsMembres) {
-      sujetsMembre.setIdsujetSujets(sujet);
+      sujetsMembre.setIdSujet(sujet);
       
       if (sujetsMembre.getId() != null && 
           existingSujetsMembres.stream()
@@ -178,7 +178,7 @@ public Sujet updateFullSujet(Integer id, Sujet sujet, List<SujetsMembre> sujetsM
   .orElseThrow(() -> new ResourceNotFoundException(
   "Sujet not found with id: " + id));
         
-        List<SujetsMembre> sujetsMembresToDelete = sujetsMembreRepository.findByIdsujetSujets(sujet);
+        List<SujetsMembre> sujetsMembresToDelete = sujetsMembreRepository.findByIdSujet(sujet);
         
         if (!sujetsMembresToDelete.isEmpty()) {
             sujetsMembreRepository.deleteAll(sujetsMembresToDelete);

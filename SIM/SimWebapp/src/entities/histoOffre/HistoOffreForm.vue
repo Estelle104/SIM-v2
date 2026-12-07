@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idoffre offres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idoffreOffresSearchField?.multicriteriaSelect"
+            v-if="idOffreSearchField?.multicriteriaSelect"
             label="Idoffre offres"
-            key="histoOffreIdoffreOffres"
-            :search-function="idoffreOffresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idoffreOffresSearchField?.multicriteriaSelect.filters"
-            :default-value="idoffreOffresDefaultValue"
-            :violation="violations ? violations['idoffreOffres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idoffreOffres = String(selectedValue))"
+            key="histoOffreIdOffre"
+            :search-function="idOffreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idOffreSearchField?.multicriteriaSelect.filters"
+            :default-value="idOffreDefaultValue"
+            :violation="violations ? violations['idOffre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idOffre = String(selectedValue))"
           />
           
           <!-- Idstatutoffre statut offres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idstatutoffreStatutOffresSearchField?.multicriteriaSelect"
+            v-if="idStatutOffreSearchField?.multicriteriaSelect"
             label="Idstatutoffre statut offres"
-            key="histoOffreIdstatutoffreStatutOffres"
-            :search-function="idstatutoffreStatutOffresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idstatutoffreStatutOffresSearchField?.multicriteriaSelect.filters"
-            :default-value="idstatutoffreStatutOffresDefaultValue"
-            :violation="violations ? violations['idstatutoffreStatutOffres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idstatutoffreStatutOffres = String(selectedValue))"
+            key="histoOffreIdStatutOffre"
+            :search-function="idStatutOffreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idStatutOffreSearchField?.multicriteriaSelect.filters"
+            :default-value="idStatutOffreDefaultValue"
+            :violation="violations ? violations['idStatutOffre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idStatutOffre = String(selectedValue))"
           />
           
           <!-- Date -->
@@ -83,13 +83,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<HistoOffreFormDTO>>({ ...HistoOffreFormDTO.parse(props.histoOffre) })
 
-const idoffreOffresSearchField = HistoOffre.getSearchFieldByKey('idoffreOffres')
-const idoffreOffresDefaultValue = props.histoOffre
-? (props.histoOffre?.idoffreOffres?.getKeyValue?.() ?? undefined)
+const idOffreSearchField = HistoOffre.getSearchFieldByKey('idOffre')
+const idOffreDefaultValue = props.histoOffre
+? (props.histoOffre?.idOffre?.getKeyValue?.() ?? undefined)
 : undefined
-const idstatutoffreStatutOffresSearchField = HistoOffre.getSearchFieldByKey('idstatutoffreStatutOffres')
-const idstatutoffreStatutOffresDefaultValue = props.histoOffre
-? (props.histoOffre?.idstatutoffreStatutOffres?.getKeyValue?.() ?? undefined)
+const idStatutOffreSearchField = HistoOffre.getSearchFieldByKey('idStatutOffre')
+const idStatutOffreDefaultValue = props.histoOffre
+? (props.histoOffre?.idStatutOffre?.getKeyValue?.() ?? undefined)
 : undefined
 
 

@@ -113,7 +113,7 @@ public Secteur createFullSecteur(Secteur secteur, List<Membre> membres) {
     secteur = secteurRepository.save(secteur);
     
     for (Membre membre : membres) {
-      membre.setIdsecteurSecteurs(secteur);
+      membre.setIdSecteur(secteur);
       membre.setId(null);
     }
     
@@ -138,7 +138,7 @@ public Secteur updateFullSecteur(Integer id, Secteur secteur, List<Membre> membr
     secteur.setId(id);
     secteur = secteurRepository.save(secteur);
 
-    List<Membre> existingMembres = membreRepository.findByIdsecteurSecteurs(secteur);
+    List<Membre> existingMembres = membreRepository.findByIdSecteur(secteur);
 
     List<Membre> membresToDelete = existingMembres.stream()
       .filter(existing -> membres.stream()
@@ -149,7 +149,7 @@ public Secteur updateFullSecteur(Integer id, Secteur secteur, List<Membre> membr
     }
 
     for (Membre membre : membres) {
-      membre.setIdsecteurSecteurs(secteur);
+      membre.setIdSecteur(secteur);
       
       if (membre.getId() != null && 
           existingMembres.stream()
@@ -178,7 +178,7 @@ public Secteur updateFullSecteur(Integer id, Secteur secteur, List<Membre> membr
   .orElseThrow(() -> new ResourceNotFoundException(
   "Secteur not found with id: " + id));
         
-        List<Membre> membresToDelete = membreRepository.findByIdsecteurSecteurs(secteur);
+        List<Membre> membresToDelete = membreRepository.findByIdSecteur(secteur);
         
         if (!membresToDelete.isEmpty()) {
             membreRepository.deleteAll(membresToDelete);

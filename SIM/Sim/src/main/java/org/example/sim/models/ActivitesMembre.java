@@ -1,5 +1,6 @@
 package org.example.sim.models;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
@@ -17,11 +18,13 @@ public class ActivitesMembre  {
 	@ManyToOne
 	@JoinColumn(name="id_membre")
 	@NotNull(message = "IdMembre cannot be null")
-	private Membre idmembreMembres;
+	@JsonAlias("idmembreMembres")
+	private Membre idMembre;
 	@ManyToOne
 	@JoinColumn(name="id_activite")
 	@NotNull(message = "IdActivite cannot be null")
-	private Activite idactiviteActivites;
+	@JsonAlias("idactiviteActivites")
+	private Activite idActivite;
 	
 
 }

@@ -467,7 +467,7 @@ try {
   Sort sortObj = WebUtils.createSortObject(sortParam);
   Pageable pageable = PageRequest.of(page, size, sortObj);
   StatutRendezVouSearch object = new StatutRendezVouSearch();
-  object.setIdstatutStatut(statut);
+  object.setIdStatut(statut);
   
   Page<StatutRendezVou> statutRendezVousData = statutrendezvouService.getAllStatutRendezVou(pageable, object);
   

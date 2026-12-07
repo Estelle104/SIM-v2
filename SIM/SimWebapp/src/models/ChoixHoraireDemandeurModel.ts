@@ -6,20 +6,20 @@ import * as rendezVouService from '@/services/RendezVouService'
 
 export interface IChoixHoraireDemandeur {
   id?: number
-  idrendezvousRendezVous?: RendezVou
+  idRendezVous?: RendezVou
   dateChoix?: Date
 }
 
 export class ChoixHoraireDemandeur extends BaseModel implements IChoixHoraireDemandeur {
   id?: number
-  idrendezvousRendezVous?: RendezVou
+  idRendezVous?: RendezVou
   dateChoix?: Date
 
   constructor(data?: Partial<IChoixHoraireDemandeur>) {
     super()
     this.id = data?.id
-    this.idrendezvousRendezVous = data?.idrendezvousRendezVous
-      ? new RendezVou(data?.idrendezvousRendezVous)
+    this.idRendezVous = data?.idRendezVous
+      ? new RendezVou(data?.idRendezVous)
       : undefined
     this.dateChoix = data?.dateChoix
   }
@@ -52,7 +52,7 @@ export class ChoixHoraireDemandeur extends BaseModel implements IChoixHoraireDem
     },
     
     {
-      key: 'idrendezvousRendezVous',
+      key: 'idRendezVous',
       label: 'Rendez vou',
       type: 'select',
       searchKey: RendezVou.getKey(),
@@ -80,13 +80,13 @@ export class ChoixHoraireDemandeur extends BaseModel implements IChoixHoraireDem
 
 export class ChoixHoraireDemandeurFormDTO {
   id?: number
-  idrendezvousRendezVous?: string
+  idRendezVous?: string
   
   dateChoix?: Date
 
   constructor(data?: Partial<ChoixHoraireDemandeurFormDTO>) {
     this.id = data?.id
-    this.idrendezvousRendezVous = data?.idrendezvousRendezVous ?? ""
+    this.idRendezVous = data?.idRendezVous ?? ""
     
     this.dateChoix = data?.dateChoix
   }
@@ -94,7 +94,7 @@ export class ChoixHoraireDemandeurFormDTO {
   static parse(data?: Partial<IChoixHoraireDemandeur> | IChoixHoraireDemandeur | null) {
     const instance = new ChoixHoraireDemandeurFormDTO()
     instance.id = data?.id
-    instance.idrendezvousRendezVous = data?.idrendezvousRendezVous?.getKeyValue()?.toString()
+    instance.idRendezVous = data?.idRendezVous?.getKeyValue()?.toString()
     
     instance.dateChoix = data?.dateChoix
     return instance
@@ -113,9 +113,9 @@ export class ChoixHoraireDemandeurFormDTO {
       
     })
 
-    if (this.idrendezvousRendezVous && this.idrendezvousRendezVous.length > 0) {
-      const related = await rendezVouService.getById(Number(this.idrendezvousRendezVous));
-      entity.idrendezvousRendezVous = related.data as RendezVou;
+    if (this.idRendezVous && this.idRendezVous.length > 0) {
+      const related = await rendezVouService.getById(Number(this.idRendezVous));
+      entity.idRendezVous = related.data as RendezVou;
     }
     return entity
   }

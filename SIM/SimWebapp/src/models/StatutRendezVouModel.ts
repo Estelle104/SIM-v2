@@ -8,27 +8,27 @@ import * as statutService from '@/services/StatutService'
 
 export interface IStatutRendezVou {
   id?: number
-  idrendezvousRendezVous?: RendezVou
-  idstatutStatut?: Statut
+  idRendezVous?: RendezVou
+  idStatut?: Statut
   date?: Date
   remarque?: string
 }
 
 export class StatutRendezVou extends BaseModel implements IStatutRendezVou {
   id?: number
-  idrendezvousRendezVous?: RendezVou
-  idstatutStatut?: Statut
+  idRendezVous?: RendezVou
+  idStatut?: Statut
   date?: Date
   remarque?: string
 
   constructor(data?: Partial<IStatutRendezVou>) {
     super()
     this.id = data?.id
-    this.idrendezvousRendezVous = data?.idrendezvousRendezVous
-      ? new RendezVou(data?.idrendezvousRendezVous)
+    this.idRendezVous = data?.idRendezVous
+      ? new RendezVou(data?.idRendezVous)
       : undefined
-    this.idstatutStatut = data?.idstatutStatut
-      ? new Statut(data?.idstatutStatut)
+    this.idStatut = data?.idStatut
+      ? new Statut(data?.idStatut)
       : undefined
     this.date = data?.date
     this.remarque = data?.remarque
@@ -62,7 +62,7 @@ export class StatutRendezVou extends BaseModel implements IStatutRendezVou {
     },
     
     {
-      key: 'idrendezvousRendezVous',
+      key: 'idRendezVous',
       label: 'Rendez vou',
       type: 'select',
       searchKey: RendezVou.getKey(),
@@ -77,7 +77,7 @@ export class StatutRendezVou extends BaseModel implements IStatutRendezVou {
     },
     
     {
-      key: 'idstatutStatut',
+      key: 'idStatut',
       label: 'Statut',
       type: 'select',
       searchKey: Statut.getKey(),
@@ -113,18 +113,18 @@ export class StatutRendezVou extends BaseModel implements IStatutRendezVou {
 
 export class StatutRendezVouFormDTO {
   id?: number
-  idrendezvousRendezVous?: string
+  idRendezVous?: string
   
-  idstatutStatut?: string
+  idStatut?: string
   
   date?: Date
   remarque?: string
 
   constructor(data?: Partial<StatutRendezVouFormDTO>) {
     this.id = data?.id
-    this.idrendezvousRendezVous = data?.idrendezvousRendezVous ?? ""
+    this.idRendezVous = data?.idRendezVous ?? ""
     
-    this.idstatutStatut = data?.idstatutStatut ?? ""
+    this.idStatut = data?.idStatut ?? ""
     
     this.date = data?.date
     this.remarque = data?.remarque
@@ -133,9 +133,9 @@ export class StatutRendezVouFormDTO {
   static parse(data?: Partial<IStatutRendezVou> | IStatutRendezVou | null) {
     const instance = new StatutRendezVouFormDTO()
     instance.id = data?.id
-    instance.idrendezvousRendezVous = data?.idrendezvousRendezVous?.getKeyValue()?.toString()
+    instance.idRendezVous = data?.idRendezVous?.getKeyValue()?.toString()
     
-    instance.idstatutStatut = data?.idstatutStatut?.getKeyValue()?.toString()
+    instance.idStatut = data?.idStatut?.getKeyValue()?.toString()
     
     instance.date = data?.date
     instance.remarque = data?.remarque
@@ -157,13 +157,13 @@ export class StatutRendezVouFormDTO {
       
     })
 
-    if (this.idrendezvousRendezVous && this.idrendezvousRendezVous.length > 0) {
-      const related = await rendezVouService.getById(Number(this.idrendezvousRendezVous));
-      entity.idrendezvousRendezVous = related.data as RendezVou;
+    if (this.idRendezVous && this.idRendezVous.length > 0) {
+      const related = await rendezVouService.getById(Number(this.idRendezVous));
+      entity.idRendezVous = related.data as RendezVou;
     }
-    if (this.idstatutStatut && this.idstatutStatut.length > 0) {
-      const related = await statutService.getById(Number(this.idstatutStatut));
-      entity.idstatutStatut = related.data as Statut;
+    if (this.idStatut && this.idStatut.length > 0) {
+      const related = await statutService.getById(Number(this.idStatut));
+      entity.idStatut = related.data as Statut;
     }
     return entity
   }

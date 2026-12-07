@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="offreIdtypeoffreTypeOffres" class="block text-sm font-medium mb-1">Type offre</label>
-            <div id="offreIdtypeoffreTypeOffres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="offreIdTypeOffre" class="block text-sm font-medium mb-1">Type offre</label>
+            <div id="offreIdTypeOffre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ offre.idtypeoffreTypeOffres?.getKeyValue() ?? '' }}</span>
+              <span>{{ offre.idTypeOffre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="offreIdmembreMembres" class="block text-sm font-medium mb-1">Membre</label>
-            <div id="offreIdmembreMembres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="offreIdMembre" class="block text-sm font-medium mb-1">Membre</label>
+            <div id="offreIdMembre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ offre.idmembreMembres?.getKeyValue() ?? '' }}</span>
+              <span>{{ offre.idMembre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

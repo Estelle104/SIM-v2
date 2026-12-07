@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Iddemandeur membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="iddemandeurMembresSearchField?.multicriteriaSelect"
+            v-if="idDemandeurSearchField?.multicriteriaSelect"
             label="Iddemandeur membres"
-            key="rendezVouIddemandeurMembres"
-            :search-function="iddemandeurMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="iddemandeurMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="iddemandeurMembresDefaultValue"
-            :violation="violations ? violations['iddemandeurMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.iddemandeurMembres = String(selectedValue))"
+            key="rendezVouIdDemandeur"
+            :search-function="idDemandeurSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idDemandeurSearchField?.multicriteriaSelect.filters"
+            :default-value="idDemandeurDefaultValue"
+            :violation="violations ? violations['idDemandeur'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idDemandeur = String(selectedValue))"
           />
           
           <!-- Idreceveur sujets membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idreceveurSujetsMembresSearchField?.multicriteriaSelect"
+            v-if="idReceveurSearchField?.multicriteriaSelect"
             label="Idreceveur sujets membres"
-            key="rendezVouIdreceveurSujetsMembres"
-            :search-function="idreceveurSujetsMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idreceveurSujetsMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="idreceveurSujetsMembresDefaultValue"
-            :violation="violations ? violations['idreceveurSujetsMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idreceveurSujetsMembres = String(selectedValue))"
+            key="rendezVouIdReceveur"
+            :search-function="idReceveurSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idReceveurSearchField?.multicriteriaSelect.filters"
+            :default-value="idReceveurDefaultValue"
+            :violation="violations ? violations['idReceveur'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idReceveur = String(selectedValue))"
           />
           
           <!-- Contexte -->
@@ -83,13 +83,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<RendezVouFormDTO>>({ ...RendezVouFormDTO.parse(props.rendezVou) })
 
-const iddemandeurMembresSearchField = RendezVou.getSearchFieldByKey('iddemandeurMembres')
-const iddemandeurMembresDefaultValue = props.rendezVou
-? (props.rendezVou?.iddemandeurMembres?.getKeyValue?.() ?? undefined)
+const idDemandeurSearchField = RendezVou.getSearchFieldByKey('idDemandeur')
+const idDemandeurDefaultValue = props.rendezVou
+? (props.rendezVou?.idDemandeur?.getKeyValue?.() ?? undefined)
 : undefined
-const idreceveurSujetsMembresSearchField = RendezVou.getSearchFieldByKey('idreceveurSujetsMembres')
-const idreceveurSujetsMembresDefaultValue = props.rendezVou
-? (props.rendezVou?.idreceveurSujetsMembres?.getKeyValue?.() ?? undefined)
+const idReceveurSearchField = RendezVou.getSearchFieldByKey('idReceveur')
+const idReceveurDefaultValue = props.rendezVou
+? (props.rendezVou?.idReceveur?.getKeyValue?.() ?? undefined)
 : undefined
 
 

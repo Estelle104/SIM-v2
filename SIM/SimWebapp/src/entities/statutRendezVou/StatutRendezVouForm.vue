@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idrendezvous rendez vous FK -->
           <GenesisSelectSearchCriteria
-            v-if="idrendezvousRendezVousSearchField?.multicriteriaSelect"
+            v-if="idRendezVousSearchField?.multicriteriaSelect"
             label="Idrendezvous rendez vous"
-            key="statutRendezVouIdrendezvousRendezVous"
-            :search-function="idrendezvousRendezVousSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idrendezvousRendezVousSearchField?.multicriteriaSelect.filters"
-            :default-value="idrendezvousRendezVousDefaultValue"
-            :violation="violations ? violations['idrendezvousRendezVous'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idrendezvousRendezVous = String(selectedValue))"
+            key="statutRendezVouIdRendezVous"
+            :search-function="idRendezVousSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idRendezVousSearchField?.multicriteriaSelect.filters"
+            :default-value="idRendezVousDefaultValue"
+            :violation="violations ? violations['idRendezVous'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idRendezVous = String(selectedValue))"
           />
           
           <!-- Idstatut statut FK -->
           <GenesisSelectSearchCriteria
-            v-if="idstatutStatutSearchField?.multicriteriaSelect"
+            v-if="idStatutSearchField?.multicriteriaSelect"
             label="Idstatut statut"
-            key="statutRendezVouIdstatutStatut"
-            :search-function="idstatutStatutSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idstatutStatutSearchField?.multicriteriaSelect.filters"
-            :default-value="idstatutStatutDefaultValue"
-            :violation="violations ? violations['idstatutStatut'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idstatutStatut = String(selectedValue))"
+            key="statutRendezVouIdStatut"
+            :search-function="idStatutSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idStatutSearchField?.multicriteriaSelect.filters"
+            :default-value="idStatutDefaultValue"
+            :violation="violations ? violations['idStatut'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idStatut = String(selectedValue))"
           />
           
           <!-- Date -->
@@ -83,13 +83,13 @@ const emit = defineEmits<{
 
 const formModel = ref<Partial<StatutRendezVouFormDTO>>({ ...StatutRendezVouFormDTO.parse(props.statutRendezVou) })
 
-const idrendezvousRendezVousSearchField = StatutRendezVou.getSearchFieldByKey('idrendezvousRendezVous')
-const idrendezvousRendezVousDefaultValue = props.statutRendezVou
-? (props.statutRendezVou?.idrendezvousRendezVous?.getKeyValue?.() ?? undefined)
+const idRendezVousSearchField = StatutRendezVou.getSearchFieldByKey('idRendezVous')
+const idRendezVousDefaultValue = props.statutRendezVou
+? (props.statutRendezVou?.idRendezVous?.getKeyValue?.() ?? undefined)
 : undefined
-const idstatutStatutSearchField = StatutRendezVou.getSearchFieldByKey('idstatutStatut')
-const idstatutStatutDefaultValue = props.statutRendezVou
-? (props.statutRendezVou?.idstatutStatut?.getKeyValue?.() ?? undefined)
+const idStatutSearchField = StatutRendezVou.getSearchFieldByKey('idStatut')
+const idStatutDefaultValue = props.statutRendezVou
+? (props.statutRendezVou?.idStatut?.getKeyValue?.() ?? undefined)
 : undefined
 
 

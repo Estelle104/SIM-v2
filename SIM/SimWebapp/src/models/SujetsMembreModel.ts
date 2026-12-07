@@ -8,8 +8,8 @@ import * as sujetService from '@/services/SujetService'
 
 export interface ISujetsMembre {
   id?: number
-  idmembreMembres?: Membre
-  idsujetSujets?: Sujet
+  idMembre?: Membre
+  idSujet?: Sujet
   nom?: string
   prenom?: string
   telephone?: string
@@ -20,8 +20,8 @@ export interface ISujetsMembre {
 
 export class SujetsMembre extends BaseModel implements ISujetsMembre {
   id?: number
-  idmembreMembres?: Membre
-  idsujetSujets?: Sujet
+  idMembre?: Membre
+  idSujet?: Sujet
   nom?: string
   prenom?: string
   telephone?: string
@@ -32,11 +32,11 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
   constructor(data?: Partial<ISujetsMembre>) {
     super()
     this.id = data?.id
-    this.idmembreMembres = data?.idmembreMembres
-      ? new Membre(data?.idmembreMembres)
+    this.idMembre = data?.idMembre
+      ? new Membre(data?.idMembre)
       : undefined
-    this.idsujetSujets = data?.idsujetSujets
-      ? new Sujet(data?.idsujetSujets)
+    this.idSujet = data?.idSujet
+      ? new Sujet(data?.idSujet)
       : undefined
     this.nom = data?.nom
     this.prenom = data?.prenom
@@ -72,7 +72,7 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
     },
     
     {
-      key: 'idmembreMembres',
+      key: 'idMembre',
       label: 'Membre',
       type: 'select',
       searchKey: Membre.getKey(),
@@ -87,7 +87,7 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
     },
     
     {
-      key: 'idsujetSujets',
+      key: 'idSujet',
       label: 'Sujet',
       type: 'select',
       searchKey: Sujet.getKey(),
@@ -112,8 +112,8 @@ export class SujetsMembre extends BaseModel implements ISujetsMembre {
 
 export class SujetsMembreFormDTO {
   id?: number
-  idmembreMembres?: string
-  idsujetSujets?: string
+  idMembre?: string
+  idSujet?: string
   nom?: string
   prenom?: string
   telephone?: string
@@ -123,8 +123,8 @@ export class SujetsMembreFormDTO {
 
   constructor(data?: Partial<SujetsMembreFormDTO>) {
     this.id = data?.id
-    this.idmembreMembres = data?.idmembreMembres ?? ""
-    this.idsujetSujets = data?.idsujetSujets ?? ""
+    this.idMembre = data?.idMembre ?? ""
+    this.idSujet = data?.idSujet ?? ""
     this.nom = data?.nom
     this.prenom = data?.prenom
     this.telephone = data?.telephone
@@ -136,8 +136,8 @@ export class SujetsMembreFormDTO {
   static parse(data?: Partial<ISujetsMembre> | ISujetsMembre | null) {
     const instance = new SujetsMembreFormDTO()
     instance.id = data?.id
-    instance.idmembreMembres = data?.idmembreMembres?.getKeyValue()?.toString()
-    instance.idsujetSujets = data?.idsujetSujets?.getKeyValue()?.toString()
+    instance.idMembre = data?.idMembre?.getKeyValue()?.toString()
+    instance.idSujet = data?.idSujet?.getKeyValue()?.toString()
     instance.nom = data?.nom
     instance.prenom = data?.prenom
     instance.telephone = data?.telephone
@@ -163,13 +163,13 @@ export class SujetsMembreFormDTO {
       adresse: this.adresse,
     })
 
-    if (this.idmembreMembres && this.idmembreMembres.length > 0) {
-      const related = await membreService.getById(Number(this.idmembreMembres));
-      entity.idmembreMembres = related.data as Membre;
+    if (this.idMembre && this.idMembre.length > 0) {
+      const related = await membreService.getById(Number(this.idMembre));
+      entity.idMembre = related.data as Membre;
     }
-    if (this.idsujetSujets && this.idsujetSujets.length > 0) {
-      const related = await sujetService.getById(Number(this.idsujetSujets));
-      entity.idsujetSujets = related.data as Sujet;
+    if (this.idSujet && this.idSujet.length > 0) {
+      const related = await sujetService.getById(Number(this.idSujet));
+      entity.idSujet = related.data as Sujet;
     }
     return entity
   }

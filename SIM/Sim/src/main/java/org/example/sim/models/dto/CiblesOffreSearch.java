@@ -1,5 +1,6 @@
 package org.example.sim.models.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.sim.models.Offre;
@@ -13,9 +14,11 @@ public class CiblesOffreSearch {
 
 	private Integer id;
 
-	private Offre idoffreOffres;
+	@JsonAlias("idoffreOffres")
+	private Offre idOffre;
 	
-	private Membre idmembreMembres;
+	@JsonAlias("idmembreMembres")
+	private Membre idMembre;
 	
 	private java.time.LocalDateTime dateEnvoi;
 	private java.time.LocalDateTime dateEnvoiMin;

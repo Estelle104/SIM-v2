@@ -11,7 +11,7 @@ import org.example.sim.models.Secteur;
 
 public interface MembreRepository extends JpaRepository<Membre, Integer>, JpaSpecificationExecutor<Membre> {
 
-List<Membre> findByIdsecteurSecteurs(Secteur idsecteurSecteurs);
+List<Membre> findByIdSecteur(Secteur idSecteur);
 
 
 

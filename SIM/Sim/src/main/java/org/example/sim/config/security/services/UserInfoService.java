@@ -98,7 +98,7 @@ public class UserInfoService implements UserDetailsService {
     if (updateRequest.getIdMembre() != null) {
         Membre membre = membreRepository.findById(updateRequest.getIdMembre())
             .orElseThrow(() -> new IllegalArgumentException("Membre not found with id: " + updateRequest.getIdMembre()));
-        user.setMembre(membre);
+        user.setIdMembre(membre);
     }
 
     repository.save(user);

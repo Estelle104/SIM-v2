@@ -11,7 +11,7 @@ import org.example.sim.models.Offre;
 
 public interface HistoOffreRepository extends JpaRepository<HistoOffre, Integer>, JpaSpecificationExecutor<HistoOffre> {
 
-List<HistoOffre> findByIdoffreOffres(Offre idoffreOffres);
+List<HistoOffre> findByIdOffre(Offre idOffre);
 
 
 

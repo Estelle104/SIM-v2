@@ -113,7 +113,7 @@ public Statut createFullStatut(Statut statut, List<StatutRendezVou> statutRendez
     statut = statutRepository.save(statut);
     
     for (StatutRendezVou statutRendezVou : statutRendezVous) {
-      statutRendezVou.setIdstatutStatut(statut);
+      statutRendezVou.setIdStatut(statut);
       statutRendezVou.setId(null);
     }
     
@@ -138,7 +138,7 @@ public Statut updateFullStatut(Integer id, Statut statut, List<StatutRendezVou> 
     statut.setId(id);
     statut = statutRepository.save(statut);
 
-    List<StatutRendezVou> existingStatutRendezVous = statutRendezVouRepository.findByIdstatutStatut(statut);
+    List<StatutRendezVou> existingStatutRendezVous = statutRendezVouRepository.findByIdStatut(statut);
 
     List<StatutRendezVou> statutRendezVousToDelete = existingStatutRendezVous.stream()
       .filter(existing -> statutRendezVous.stream()
@@ -149,7 +149,7 @@ public Statut updateFullStatut(Integer id, Statut statut, List<StatutRendezVou> 
     }
 
     for (StatutRendezVou statutRendezVou : statutRendezVous) {
-      statutRendezVou.setIdstatutStatut(statut);
+      statutRendezVou.setIdStatut(statut);
       
       if (statutRendezVou.getId() != null && 
           existingStatutRendezVous.stream()
@@ -178,7 +178,7 @@ public Statut updateFullStatut(Integer id, Statut statut, List<StatutRendezVou> 
   .orElseThrow(() -> new ResourceNotFoundException(
   "Statut not found with id: " + id));
         
-        List<StatutRendezVou> statutRendezVousToDelete = statutRendezVouRepository.findByIdstatutStatut(statut);
+        List<StatutRendezVou> statutRendezVousToDelete = statutRendezVouRepository.findByIdStatut(statut);
         
         if (!statutRendezVousToDelete.isEmpty()) {
             statutRendezVouRepository.deleteAll(statutRendezVousToDelete);

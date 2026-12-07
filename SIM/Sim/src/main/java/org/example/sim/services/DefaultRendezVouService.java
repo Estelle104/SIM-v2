@@ -68,16 +68,16 @@ public class DefaultRendezVouService implements RendezVouService {
 	@Override
 	public RendezVou createRendezVou(RendezVou rendezVou) {
 		try {
-			if (rendezVou.getIdreceveurSujetsMembres().getId() == null) {
-				Membre membre = rendezVou.getIdreceveurSujetsMembres().getIdmembreMembres();
-				Sujet sujet = rendezVou.getIdreceveurSujetsMembres().getIdsujetSujets();
+			if (rendezVou.getIdReceveur().getId() == null) {
+				Membre membre = rendezVou.getIdReceveur().getIdMembre();
+				Sujet sujet = rendezVou.getIdReceveur().getIdSujet();
 
-				SujetsMembre sujetMembre = sujetMembreRepository.findFirstByIdmembreMembresAndIdsujetSujets(membre, sujet);
+				SujetsMembre sujetMembre = sujetMembreRepository.findFirstByIdMembreAndIdSujet(membre, sujet);
 
 				if (sujetMembre == null) {
 					throw new ResourceNotFoundException("Aucun SujetsMembre trouvé pour ce membre et ce sujet");
 				}
-				rendezVou.setIdreceveurSujetsMembres(sujetMembre);
+				rendezVou.setIdReceveur(sujetMembre);
 			}
 			return rendezVouRepository.save(rendezVou);
 		} catch (DataIntegrityViolationException ex) {

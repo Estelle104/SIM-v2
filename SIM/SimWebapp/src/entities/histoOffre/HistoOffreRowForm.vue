@@ -19,9 +19,9 @@ const emit = defineEmits<{
 
 const formModel = ref<HistoOffreFormDTO>(HistoOffreFormDTO.parse(props.histoOffre))
 
-const idstatutoffreStatutOffresSearchField = HistoOffre.getSearchFieldByKey('idstatutoffreStatutOffres')
-const idstatutoffreStatutOffresDefaultValue = props.histoOffre
-? (props.histoOffre?.idstatutoffreStatutOffres?.getReferenceValue?.() ?? undefined)
+const idStatutOffreSearchField = HistoOffre.getSearchFieldByKey('idStatutOffre')
+const idStatutOffreDefaultValue = props.histoOffre
+? (props.histoOffre?.idStatutOffre?.getReferenceValue?.() ?? undefined)
 : undefined      
 
 
@@ -47,16 +47,16 @@ onMounted(() => {
     </td>
     <td>
       <GenesisSelectSearchCriteria
-        v-if="idstatutoffreStatutOffresSearchField?.multicriteriaSelect"
-        :violation="violations ? violations['idstatutoffreStatutOffres'] : undefined"
+        v-if="idStatutOffreSearchField?.multicriteriaSelect"
+        :violation="violations ? violations['idStatutOffre'] : undefined"
         placeholder="Select Idstatutoffre statut offres"
-        key="HistoOffreIdstatutoffreStatutOffres"
-        :search-function="idstatutoffreStatutOffresSearchField?.multicriteriaSelect.searchFunction"
-        :filters="idstatutoffreStatutOffresSearchField?.multicriteriaSelect.filters"
-        :default-value="idstatutoffreStatutOffresDefaultValue"
+        key="HistoOffreIdStatutOffre"
+        :search-function="idStatutOffreSearchField?.multicriteriaSelect.searchFunction"
+        :filters="idStatutOffreSearchField?.multicriteriaSelect.filters"
+        :default-value="idStatutOffreDefaultValue"
         @option-selected="
           (selectedValue) => {
-            formModel.idstatutoffreStatutOffres = String(selectedValue)
+            formModel.idStatutOffre = String(selectedValue)
             updateModel()
           }
         "

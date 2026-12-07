@@ -19,9 +19,9 @@ const emit = defineEmits<{
 
 const formModel = ref<RendezVouFormDTO>(RendezVouFormDTO.parse(props.rendezVou))
 
-const idreceveurSujetsMembresSearchField = RendezVou.getSearchFieldByKey('idreceveurSujetsMembres')
-const idreceveurSujetsMembresDefaultValue = props.rendezVou
-? (props.rendezVou?.idreceveurSujetsMembres?.getReferenceValue?.() ?? undefined)
+const idReceveurSearchField = RendezVou.getSearchFieldByKey('idReceveur')
+const idReceveurDefaultValue = props.rendezVou
+? (props.rendezVou?.idReceveur?.getReferenceValue?.() ?? undefined)
 : undefined      
 
 
@@ -47,16 +47,16 @@ onMounted(() => {
     </td>
     <td>
       <GenesisSelectSearchCriteria
-        v-if="idreceveurSujetsMembresSearchField?.multicriteriaSelect"
-        :violation="violations ? violations['idreceveurSujetsMembres'] : undefined"
+        v-if="idReceveurSearchField?.multicriteriaSelect"
+        :violation="violations ? violations['idReceveur'] : undefined"
         placeholder="Select Idreceveur sujets membres"
-        key="RendezVouIdreceveurSujetsMembres"
-        :search-function="idreceveurSujetsMembresSearchField?.multicriteriaSelect.searchFunction"
-        :filters="idreceveurSujetsMembresSearchField?.multicriteriaSelect.filters"
-        :default-value="idreceveurSujetsMembresDefaultValue"
+        key="RendezVouIdReceveur"
+        :search-function="idReceveurSearchField?.multicriteriaSelect.searchFunction"
+        :filters="idReceveurSearchField?.multicriteriaSelect.filters"
+        :default-value="idReceveurDefaultValue"
         @option-selected="
           (selectedValue) => {
-            formModel.idreceveurSujetsMembres = String(selectedValue)
+            formModel.idReceveur = String(selectedValue)
             updateModel()
           }
         "

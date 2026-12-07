@@ -6,26 +6,26 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- Idtypeoffre type offres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idtypeoffreTypeOffresSearchField?.multicriteriaSelect"
+            v-if="idTypeOffreSearchField?.multicriteriaSelect"
             label="Idtypeoffre type offres"
-            key="offreIdtypeoffreTypeOffres"
-            :search-function="idtypeoffreTypeOffresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idtypeoffreTypeOffresSearchField?.multicriteriaSelect.filters"
-            :default-value="idtypeoffreTypeOffresDefaultValue"
-            :violation="offreViolations ? offreViolations['idtypeoffreTypeOffres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idtypeoffreTypeOffres = String(selectedValue))"
+            key="offreIdTypeOffre"
+            :search-function="idTypeOffreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idTypeOffreSearchField?.multicriteriaSelect.filters"
+            :default-value="idTypeOffreDefaultValue"
+            :violation="offreViolations ? offreViolations['idTypeOffre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idTypeOffre = String(selectedValue))"
           />
           
           <!-- Idmembre membres FK -->
           <GenesisSelectSearchCriteria
-            v-if="idmembreMembresSearchField?.multicriteriaSelect"
+            v-if="idMembreSearchField?.multicriteriaSelect"
             label="Idmembre membres"
-            key="offreIdmembreMembres"
-            :search-function="idmembreMembresSearchField?.multicriteriaSelect.searchFunction"
-            :filters="idmembreMembresSearchField?.multicriteriaSelect.filters"
-            :default-value="idmembreMembresDefaultValue"
-            :violation="offreViolations ? offreViolations['idmembreMembres'] : undefined"
-            @option-selected="(selectedValue) => (formModel.idmembreMembres = String(selectedValue))"
+            key="offreIdMembre"
+            :search-function="idMembreSearchField?.multicriteriaSelect.searchFunction"
+            :filters="idMembreSearchField?.multicriteriaSelect.filters"
+            :default-value="idMembreDefaultValue"
+            :violation="offreViolations ? offreViolations['idMembre'] : undefined"
+            @option-selected="(selectedValue) => (formModel.idMembre = String(selectedValue))"
           />
           
           <!-- Titre offre -->
@@ -145,13 +145,13 @@ const histoOffreViolations = computed(() => props.violations ? props.violations.
 
 const formModel = ref<Partial<OffreFormDTO>>({ ...OffreFormDTO.parse(props.offre) })
 
-const idtypeoffreTypeOffresSearchField = Offre.getSearchFieldByKey('idtypeoffreTypeOffres')
-const idtypeoffreTypeOffresDefaultValue = props.offre
-? (props.offre?.idtypeoffreTypeOffres?.getKeyValue?.() ?? undefined)
+const idTypeOffreSearchField = Offre.getSearchFieldByKey('idTypeOffre')
+const idTypeOffreDefaultValue = props.offre
+? (props.offre?.idTypeOffre?.getKeyValue?.() ?? undefined)
 : undefined
-const idmembreMembresSearchField = Offre.getSearchFieldByKey('idmembreMembres')
-const idmembreMembresDefaultValue = props.offre
-? (props.offre?.idmembreMembres?.getKeyValue?.() ?? undefined)
+const idMembreSearchField = Offre.getSearchFieldByKey('idMembre')
+const idMembreDefaultValue = props.offre
+? (props.offre?.idMembre?.getKeyValue?.() ?? undefined)
 : undefined
 
 

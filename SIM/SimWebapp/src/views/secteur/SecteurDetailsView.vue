@@ -28,7 +28,7 @@
             <EntityTable
               :entity-model="membreEntity"
               :entity-search-fields="membreSearchFields"
-              :default-active-filters="['idsecteurSecteurs']"
+              :default-active-filters="['idSecteur']"
               :searchFn="getMembresData"
               :getPaginationData="membreGetPaginationData"
               :listComponent="MembreList"
@@ -83,7 +83,7 @@ const getMembresData = async (
   return await getAllMembresBySecteurId(pathId, unpagined, pagination, sortFields)
 }
 const membreSearchFields = ref<EntitySearchField[]>(Membre.getAllSearchFieldsMetadata())
-const membreEntity = ref<Record<string, unknown>>({ idsecteurSecteurs: pathId })
+const membreEntity = ref<Record<string, unknown>>({ idSecteur: pathId })
 
 onMounted(async () => {
   const result = await getSecteurById(pathId)

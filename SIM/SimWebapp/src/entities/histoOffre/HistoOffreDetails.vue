@@ -12,18 +12,18 @@
             </div>
           </div>
           <div>
-            <label for="histoOffreIdoffreOffres" class="block text-sm font-medium mb-1">Offre</label>
-            <div id="histoOffreIdoffreOffres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="histoOffreIdOffre" class="block text-sm font-medium mb-1">Offre</label>
+            <div id="histoOffreIdOffre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ histoOffre.idoffreOffres?.getKeyValue() ?? '' }}</span>
+              <span>{{ histoOffre.idOffre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>
           <div>
-            <label for="histoOffreIdstatutoffreStatutOffres" class="block text-sm font-medium mb-1">Statut offre</label>
-            <div id="histoOffreIdstatutoffreStatutOffres" class="input min-h-16 w-full bg-base-100 cursor-default">
+            <label for="histoOffreIdStatutOffre" class="block text-sm font-medium mb-1">Statut offre</label>
+            <div id="histoOffreIdStatutOffre" class="input min-h-16 w-full bg-base-100 cursor-default">
               
-              <span>{{ histoOffre.idstatutoffreStatutOffres?.getKeyValue() ?? '' }}</span>
+              <span>{{ histoOffre.idStatutOffre?.getKeyValue() ?? '' }}</span>
               
             </div>
           </div>

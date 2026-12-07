@@ -25,13 +25,13 @@ public class ChoixHoraireDemandeurSpecification {
                 );
             }
             
-            System.out.println("🔍 TEMPLATE DEBUG: name=idrendezvousRendezVous | columnType=[integer] | isText=false | isNumeric=true");
+            System.out.println("🔍 TEMPLATE DEBUG: name=idRendezVous | columnType=[integer] | isText=false | isNumeric=true");
 
             
-            if(object.getIdrendezvousRendezVous()!=null){
+            if(object.getIdRendezVous()!=null){
                 predicates.add(
                     criteriaBuilder.equal(
-                        root.get("idrendezvousRendezVous"), object.getIdrendezvousRendezVous()
+                        root.get("idRendezVous"), object.getIdRendezVous()
                     )
                 );
             }
