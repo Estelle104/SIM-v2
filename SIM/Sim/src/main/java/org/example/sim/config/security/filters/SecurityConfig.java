@@ -70,6 +70,7 @@ public class SecurityConfig {
           .authorizeHttpRequests(auth -> auth
 
               // Routes publiques
+              // .requestMatchers("/auth/login", "/auth/refresh").permitAll()
               .requestMatchers("/auth/login", "/auth/refresh").permitAll()
 
               // Swagger accessible uniquement aux ADMIN
@@ -80,7 +81,8 @@ public class SecurityConfig {
               ).hasAuthority("ROLE_ADMIN")
 
               // Toutes les autres routes
-              .anyRequest().hasAuthority("ROLE_ADMIN")
+              // .anyRequest().hasAuthority("ROLE_ADMIN")
+              .anyRequest().permitAll()
           )
 
           .sessionManagement(sess -> sess

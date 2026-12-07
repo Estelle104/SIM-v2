@@ -15,7 +15,7 @@ public class Membre  {
 	@Column(name="id", unique = true, nullable = false)
 	private Integer id;
 	@ManyToOne
-	@JoinColumn(name="id_secteur")
+@JoinColumn(name="id_secteur")
 	@NotNull(message = "IdSecteur cannot be null")
 	private Secteur idsecteurSecteurs;
 	@Column(name="intitule", unique = false, nullable = false)

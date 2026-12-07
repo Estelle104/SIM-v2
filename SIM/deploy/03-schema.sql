@@ -372,7 +372,9 @@ INSERT INTO users (name, email, password, role_id)
 VALUES ('SIM', 'sim@user.com', '$2a$10$1fJ1.n4GAf9XMW5tl.ZCnOKBcYhr3Pdtc9J2eO9ondqytQPnws/rS', 1)
 ON CONFLICT (email) DO NOTHING;
 
-
+INSERT INTO users (name, email, password, role_id)
+VALUES ('Techno_Mada', 'technomada@user.com', '$2a$10$1fJ1.n4GAf9XMW5tl.ZCnOKBcYhr3Pdtc9J2eO9ondqytQPnws/rS', 1)
+ON CONFLICT (email) DO NOTHING;
 
 
 
